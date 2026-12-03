@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scenario Simulator | AirShield NCR</title>
+
+    <meta
+        name="description"
+        content="AirShield NCR decision-support scenario simulator for testing pollution-control interventions and estimated AQI impact."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <a href="index.html" class="brand-link">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+
+                <div class="brand-content">
+                    <strong>AirShield</strong>
+                    <span>NCR Intelligence</span>
+                </div>
+
+            </a>
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <!-- Command Center -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    COMMAND CENTER
+                </div>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="aqi-forecast.html" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>72H AQI Forecast</span>
+                </a>
+
+                <a href="pollutants.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Pollutants</span>
+                </a>
+
+            </div>
+
+
+            <!-- Atmospheric Intelligence -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    ATMOSPHERIC INTELLIGENCE
+                </div>
+
+                <a href="inversion-pbl.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Inversion &amp; PBL</span>
+                </a>
+
+                <a href="fire-plume.html" class="nav-link">
+                    <i class="fa-solid fa-smog"></i>
+                    <span>Fire &amp; Plume</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>NCR Hotspots</span>
+                </a>
+
+                <a href="source-attribution.html" class="nav-link">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Source Attribution</span>
+                </a>
+
+            </div>
+
+
+            <!-- Decision Support -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    DECISION SUPPORT
+                </div>
+
+                <a href="scenario-simulator.html" class="nav-link active">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Scenario Simulator</span>
+                    <span class="nav-badge">LAB</span>
+                </a>
+
+                <a href="alerts.html" class="nav-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts &amp; GRAP</span>
+                </a>
+
+            </div>
+
+
+            <!-- Validation -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    MODEL &amp; VALIDATION
+                </div>
+
+                <a href="validation.html" class="nav-link">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Validation</span>
+                </a>
+
+                <a href="system-health.html" class="nav-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>System Health</span>
+                </a>
+
+            </div>
+
+
+            <!-- System -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    SYSTEM
+                </div>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help &amp; Documentation</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+                <span class="live-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <span>Model services operational</span>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-context">
+                    <span class="page-context-label">
+                        Decision Support
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <span>
+                        Scenario Simulator
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <span>Forecast Engine Online</span>
+                </div>
+
+                <div class="topbar-metric">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Last Run: 10:02 IST</span>
+                </div>
+
+                <button
+                    class="topbar-icon"
+                    type="button"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AS
+                    </div>
+
+                    <div class="user-details">
+                        <strong>AirShield Admin</strong>
+                        <span>Decision Console</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+        <section class="page">
+
+            <!-- Page Header -->
+            <div class="page-header">
+
+                <div class="page-header-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-sliders"></i>
+                        ACTION SCENARIO LAB
+                    </div>
+
+                    <h1>Pollution Intervention Simulator</h1>
+
+                    <p>
+                        Test pollution-control interventions and estimate
+                        how different actions could influence PM2.5,
+                        AQI and local air-quality conditions.
+                    </p>
+
+                </div>
+
+
+                <div class="page-header-actions">
+
+                    <button class="button button-secondary" type="button">
+                        <i class="fa-solid fa-rotate"></i>
+                        Reset
+                    </button>
+
+                    <button class="button button-primary" type="button">
+                        <i class="fa-solid fa-play"></i>
+                        Run Scenario
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SCENARIO SUMMARY
+            ================================================== -->
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+                        <span class="card-label">
+                            BASELINE AQI
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-value">
+                        318
+                    </div>
+
+                    <div class="kpi-meta">
+                        <span class="status-critical">
+                            Very Poor
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+                        <span class="card-label">
+                            BASELINE PM2.5
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-value">
+                        178
+                        <small>µg/m³</small>
+                    </div>
+
+                    <div class="kpi-meta">
+                        Current modeled condition
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+                        <span class="card-label">
+                            SELECTED ACTIONS
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-value">
+                        3
+                    </div>
+
+                    <div class="kpi-meta">
+                        Active interventions
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+                        <span class="card-label">
+                            EST. PM2.5 REDUCTION
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-value">
+                        18.6%
+                    </div>
+
+                    <div class="kpi-meta">
+                        Scenario estimate
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MAIN SIMULATOR
+            ================================================== -->
+            <div class="two-column-grid">
+
+                <!-- ---------------------------------------------
+                     LEFT: SCENARIO CONTROLS
+                ---------------------------------------------- -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                SCENARIO CONFIGURATION
+                            </div>
+
+                            <h2 class="card-title">
+                                Intervention Controls
+                            </h2>
+                        </div>
+
+                        <span class="nav-badge">
+                            EXPERIMENTAL
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <!-- Traffic -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                <span>
+                                    <i class="fa-solid fa-car"></i>
+                                    Traffic Restriction
+                                </span>
+
+                                <span class="form-value">
+                                    30%
+                                </span>
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="30"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Construction -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    <i class="fa-solid fa-person-digging"></i>
+                                    Construction Activity Control
+                                </span>
+
+                                <span class="form-value">
+                                    60%
+                                </span>
+
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="60"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Industry -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    <i class="fa-solid fa-industry"></i>
+                                    Industrial Curtailment
+                                </span>
+
+                                <span class="form-value">
+                                    20%
+                                </span>
+
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="20"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Diesel Generator -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Diesel Generator Restriction
+                                </span>
+
+                                <span class="form-value">
+                                    80%
+                                </span>
+
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="80"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Dust -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    <i class="fa-solid fa-road"></i>
+                                    Road &amp; Dust Control
+                                </span>
+
+                                <span class="form-value">
+                                    50%
+                                </span>
+
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Biomass -->
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    <i class="fa-solid fa-fire"></i>
+                                    Biomass Burning Reduction
+                                </span>
+
+                                <span class="form-value">
+                                    40%
+                                </span>
+
+                            </label>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="40"
+                            >
+
+                            <div class="range-scale">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Scenario Controls -->
+                    <div class="form-divider"></div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Forecast Window
+                            </label>
+
+                            <select class="form-select">
+                                <option>Next 24 Hours</option>
+                                <option selected>Next 48 Hours</option>
+                                <option>Next 72 Hours</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Simulation Region
+                            </label>
+
+                            <select class="form-select">
+                                <option selected>Delhi NCR</option>
+                                <option>Delhi</option>
+                                <option>Gurugram</option>
+                                <option>Noida</option>
+                                <option>Ghaziabad</option>
+                                <option>Faridabad</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="scenario-note">
+
+                        <div class="scenario-note-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Scenario interpretation
+                            </strong>
+
+                            <p>
+                                Intervention strengths represent assumed
+                                reductions in the associated emission
+                                activity. Final impact depends on weather,
+                                atmospheric mixing, transport and source
+                                contribution.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ---------------------------------------------
+                     RIGHT: IMPACT RESULT
+                ---------------------------------------------- -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                SIMULATION OUTPUT
+                            </div>
+
+                            <h2 class="card-title">
+                                Estimated Air-Quality Impact
+                            </h2>
+                        </div>
+
+                        <div class="status-badge">
+                            Scenario Ready
+                        </div>
+
+                    </div>
+
+
+                    <div class="scenario-result">
+
+                        <div class="scenario-result-primary">
+
+                            <span class="result-label">
+                                SIMULATED AQI
+                            </span>
+
+                            <strong>
+                                244
+                            </strong>
+
+                            <span class="result-change">
+                                <i class="fa-solid fa-arrow-down"></i>
+                                74 points
+                            </span>
+
+                        </div>
+
+
+                        <div class="result-divider"></div>
+
+
+                        <div class="scenario-result-row">
+
+                            <span>
+                                Baseline PM2.5
+                            </span>
+
+                            <strong>
+                                178 µg/m³
+                            </strong>
+
+                        </div>
+
+
+                        <div class="scenario-result-row">
+
+                            <span>
+                                Simulated PM2.5
+                            </span>
+
+                            <strong>
+                                145 µg/m³
+                            </strong>
+
+                        </div>
+
+
+                        <div class="scenario-result-row">
+
+                            <span>
+                                Estimated Reduction
+                            </span>
+
+                            <strong class="positive-value">
+                                18.6%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="scenario-result-row">
+
+                            <span>
+                                Confidence
+                            </span>
+
+                            <strong>
+                                78%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Impact chart -->
+                    <div class="chart-container">
+
+                        <div class="chart-placeholder">
+
+                            <div class="chart-placeholder-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+
+                            <strong>
+                                Baseline vs Scenario PM2.5
+                            </strong>
+
+                            <span>
+                                72-hour impact trajectory will appear
+                                here when the simulation engine runs.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 IMPACT BREAKDOWN
+            ================================================== -->
+            <div class="three-column-grid">
+
+                <!-- Traffic -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                TRAFFIC
+                            </div>
+
+                            <h3 class="card-title">
+                                Estimated Impact
+                            </h3>
+                        </div>
+
+                        <i class="fa-solid fa-car"></i>
+
+                    </div>
+
+                    <div class="impact-score">
+                        <strong>
+                            -6.2%
+                        </strong>
+
+                        <span>
+                            PM2.5 reduction
+                        </span>
+                    </div>
+
+                    <p class="card-description">
+                        Reduced vehicle activity is estimated to lower
+                        near-surface emissions during the selected period.
+                    </p>
+
+                </div>
+
+
+                <!-- Construction -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                CONSTRUCTION
+                            </div>
+
+                            <h3 class="card-title">
+                                Estimated Impact
+                            </h3>
+                        </div>
+
+                        <i class="fa-solid fa-person-digging"></i>
+
+                    </div>
+
+                    <div class="impact-score">
+                        <strong>
+                            -5.1%
+                        </strong>
+
+                        <span>
+                            PM2.5 reduction
+                        </span>
+                    </div>
+
+                    <p class="card-description">
+                        Dust-control assumptions provide an estimated
+                        reduction in coarse and fine particulate emissions.
+                    </p>
+
+                </div>
+
+
+                <!-- Biomass -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                BIOMASS BURNING
+                            </div>
+
+                            <h3 class="card-title">
+                                Estimated Impact
+                            </h3>
+                        </div>
+
+                        <i class="fa-solid fa-fire"></i>
+
+                    </div>
+
+                    <div class="impact-score">
+                        <strong>
+                            -7.3%
+                        </strong>
+
+                        <span>
+                            PM2.5 reduction
+                        </span>
+                    </div>
+
+                    <p class="card-description">
+                        Reduced upwind fire emissions can decrease the
+                        transported smoke contribution under favorable
+                        wind conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CURRENT VS SIMULATED
+            ================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            DECISION COMPARISON
+                        </div>
+
+                        <h2 class="card-title">
+                            Current vs Simulated Conditions
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        Export
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Metric</th>
+                                <th>Current</th>
+                                <th>Simulated</th>
+                                <th>Change</th>
+                                <th>Interpretation</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <strong>PM2.5</strong>
+                                </td>
+
+                                <td>
+                                    178 µg/m³
+                                </td>
+
+                                <td>
+                                    145 µg/m³
+                                </td>
+
+                                <td class="positive-value">
+                                    -18.6%
+                                </td>
+
+                                <td>
+                                    Improved
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>PM10</strong>
+                                </td>
+
+                                <td>
+                                    284 µg/m³
+                                </td>
+
+                                <td>
+                                    246 µg/m³
+                                </td>
+
+                                <td class="positive-value">
+                                    -13.4%
+                                </td>
+
+                                <td>
+                                    Improved
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>NOx</strong>
+                                </td>
+
+                                <td>
+                                    94 ppb
+                                </td>
+
+                                <td>
+                                    78 ppb
+                                </td>
+
+                                <td class="positive-value">
+                                    -17.0%
+                                </td>
+
+                                <td>
+                                    Improved
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>O₃</strong>
+                                </td>
+
+                                <td>
+                                    82 ppb
+                                </td>
+
+                                <td>
+                                    78 ppb
+                                </td>
+
+                                <td class="positive-value">
+                                    -4.9%
+                                </td>
+
+                                <td>
+                                    Slight improvement
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>AQI</strong>
+                                </td>
+
+                                <td>
+                                    318
+                                </td>
+
+                                <td>
+                                    244
+                                </td>
+
+                                <td class="positive-value">
+                                    -23.3%
+                                </td>
+
+                                <td>
+                                    Category improvement
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACTION PRIORITY
+            ================================================== -->
+            <div class="two-column-grid">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                ACTION PRIORITY
+                            </div>
+
+                            <h2 class="card-title">
+                                Highest-Leverage Interventions
+                            </h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="ranked-list">
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                01
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Biomass burning reduction
+                                </strong>
+
+                                <span>
+                                    Estimated contribution:
+                                    <b>7.3%</b>
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                02
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Traffic restriction
+                                </strong>
+
+                                <span>
+                                    Estimated contribution:
+                                    <b>6.2%</b>
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                03
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Construction control
+                                </strong>
+
+                                <span>
+                                    Estimated contribution:
+                                    <b>5.1%</b>
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                04
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Industrial curtailment
+                                </strong>
+
+                                <span>
+                                    Estimated contribution:
+                                    <b>3.8%</b>
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EXPLANATION
+                ================================================== -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-label">
+                                MODEL EXPLANATION
+                            </div>
+
+                            <h2 class="card-title">
+                                Why This Scenario Helps
+                            </h2>
+                        </div>
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Source-aware intervention effect
+                            </strong>
+
+                            <p>
+                                The simulated improvement is primarily
+                                associated with reductions in biomass
+                                burning, traffic and construction-related
+                                emissions. The final air-quality response
+                                is moderated by atmospheric mixing,
+                                transport and inversion conditions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box secondary">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Atmospheric sensitivity
+                            </strong>
+
+                            <p>
+                                Stronger ventilation can reduce the
+                                persistence of pollution, while shallow
+                                boundary layers may amplify the effect
+                                of local emission controls.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECOMMENDED RESPONSE
+            ================================================== -->
+            <div class="card recommendation-card">
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            DECISION RECOMMENDATION
+                        </div>
+
+                        <h2>
+                            Prioritize source-targeted controls
+                            during the forecast pollution window.
+                        </h2>
+
+                        <p>
+                            The modeled scenario indicates that a combined
+                            intervention approach can produce a larger
+                            reduction than relying on a single control.
+                            Operational decisions should be reviewed against
+                            the latest forecast, uncertainty range and
+                            source-attribution signal before implementation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-actions">
+
+                    <button class="button button-secondary" type="button">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        View Attribution
+                    </button>
+
+                    <button class="button button-primary" type="button">
+                        <i class="fa-solid fa-bell"></i>
+                        Create Action Alert
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RELATED MODULES
+            ================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            RELATED MODULES
+                        </div>
+
+                        <h2 class="card-title">
+                            Continue Analysis
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="related-module-grid">
+
+                    <a
+                        href="source-attribution.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Source Attribution
+                            </strong>
+
+                            <span>
+                                Understand where the pollution is coming from.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                72H AQI Forecast
+                            </strong>
+
+                            <span>
+                                Review the forecast before applying actions.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="alerts.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Alerts &amp; GRAP
+                            </strong>
+
+                            <span>
+                                Convert model signals into operational alerts.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="validation.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Model Validation
+                            </strong>
+
+                            <span>
+                                Review forecast accuracy and uncertainty.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+            <footer class="footer">
+
+                <div>
+                    © 2026 AirShield NCR
+                </div>
+
+                <div>
+                    Decision Support • Scenario Simulator
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Shared JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =========================================================
+         DOCUMENT SETTINGS
+    ========================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="AirShield NCR - Inversion and Planetary Boundary Layer Intelligence"
+    >
+
+    <title>
+        AirShield NCR | Inversion & PBL
+    </title>
+
+
+    <!-- =========================================================
+         FONT
+    ========================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         ICONS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- =========================================================
+         SHARED CSS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         APPLICATION
+    ========================================================== -->
+
+    <div class="app">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+
+            <!-- BRAND -->
+
+            <div class="sidebar-brand">
+
+                <a
+                    href="index.html"
+                    class="brand-link"
+                >
+
+                    <div class="brand-icon">
+
+                        <i class="fa-solid fa-wind"></i>
+
+                    </div>
+
+
+                    <div class="brand-content">
+
+                        <h1>
+                            AIRSHIELD NCR
+                        </h1>
+
+                        <p>
+                            ATMOSPHERIC INTELLIGENCE
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="sidebar-nav">
+
+
+                <!-- =================================================
+                     COMMAND CENTER
+                ================================================== -->
+
+                <div class="nav-group">
+
+                    <div class="nav-group-title">
+                        COMMAND CENTER
+                    </div>
+
+
+                    <!-- OVERVIEW -->
+
+                    <a
+                        href="index.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>
+                            Overview
+                        </span>
+
+                    </a>
+
+
+                    <!-- AQI FORECAST -->
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <span>
+                            AQI Forecast
+                        </span>
+
+                    </a>
+
+
+                    <!-- POLLUTANTS -->
+
+                    <a
+                        href="pollutants.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-vial"></i>
+
+                        <span>
+                            Pollutants
+                        </span>
+
+                    </a>
+
+
+                    <!-- INVERSION & PBL -->
+
+                    <a
+                        href="inversion-pbl.html"
+                        class="nav-link active"
+                    >
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <span>
+                            Inversion & PBL
+                        </span>
+
+                    </a>
+
+
+                    <!-- FIRE & PLUME -->
+
+                    <a
+                        href="fire-plume.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-fire"></i>
+
+                        <span>
+                            Fire & Plume
+                        </span>
+
+                    </a>
+
+
+                    <!-- HOTSPOTS -->
+
+                    <a
+                        href="hotspots.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <span>
+                            Hotspots
+                        </span>
+
+                    </a>
+
+
+                    <!-- SOURCE ATTRIBUTION -->
+
+                    <a
+                        href="source-attribution.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                        <span>
+                            Source Attribution
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     DECISION SUPPORT
+                ================================================== -->
+
+                <div class="nav-group">
+
+                    <div class="nav-group-title">
+                        DECISION SUPPORT
+                    </div>
+
+
+                    <!-- SCENARIO -->
+
+                    <a
+                        href="scenario-simulator.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-sliders"></i>
+
+                        <span>
+                            Scenario Simulator
+                        </span>
+
+                    </a>
+
+
+                    <!-- ALERTS -->
+
+                    <a
+                        href="alerts.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        <span>
+                            Alerts
+                        </span>
+
+                        <span class="nav-badge">
+                            4
+                        </span>
+
+                    </a>
+
+
+                    <!-- VALIDATION -->
+
+                    <a
+                        href="validation.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <span>
+                            Validation
+                        </span>
+
+                    </a>
+
+
+                    <!-- SYSTEM HEALTH -->
+
+                    <a
+                        href="system-health.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-server"></i>
+
+                        <span>
+                            System Health
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <a
+                    href="settings.html"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>
+                        Settings
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="help.html"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    <span>
+                        Help
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN AREA
+        ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- =================================================
+                 TOP BAR
+            ================================================== -->
+
+            <header class="topbar">
+
+
+                <!-- LEFT SIDE -->
+
+                <div class="topbar-left">
+
+
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Toggle sidebar"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="mobile-menu"
+                        id="mobileMenu"
+                        aria-label="Open menu"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+
+                    <div class="page-context">
+
+                        <span>
+                            ATMOSPHERIC DYNAMICS
+                        </span>
+
+                        <h2>
+                            Inversion & Planetary Boundary Layer
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div class="topbar-right">
+
+
+                    <div class="live-status">
+
+                        <span class="live-dot"></span>
+
+                        <span>
+                            LIVE MONITORING
+                        </span>
+
+                    </div>
+
+
+                    <div class="topbar-metric">
+
+                        <small>
+                            ATMOSPHERIC STATUS
+                        </small>
+
+                        <strong>
+                            STABLE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="topbar-metric">
+
+                        <small>
+                            LAST UPDATED
+                        </small>
+
+                        <strong>
+                            09:30 AM
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="alerts.html"
+                        class="topbar-icon"
+                        aria-label="Alerts"
+                    >
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span>
+                            4
+                        </span>
+
+                    </a>
+
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            A
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong>
+                                Authority
+                            </strong>
+
+                            <small>
+                                Operations
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+
+            <div class="page">
+
+
+                <!-- =================================================
+                     PAGE HEADER
+                ================================================== -->
+
+                <section class="page-header">
+
+
+                    <div class="page-header-content">
+
+
+                        <div class="eyebrow">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                            ATMOSPHERIC DYNAMICS
+
+                        </div>
+
+
+                        <h1>
+                            Inversion & Planetary Boundary Layer
+                        </h1>
+
+
+                        <p>
+                            Monitor atmospheric stability, inversion
+                            conditions, planetary boundary layer height,
+                            mixing and ventilation conditions across
+                            Delhi NCR.
+                        </p>
+
+                    </div>
+
+
+                    <div class="page-header-actions">
+
+
+                        <button
+                            type="button"
+                            class="button secondary"
+                        >
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                            Vertical Profile
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="button primary"
+                        >
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Export Analysis
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     CURRENT ATMOSPHERIC STATUS
+                ================================================== -->
+
+                <section class="three-column-grid">
+
+
+                    <!-- INVERSION -->
+
+                    <article class="card atmospheric-status-card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-label">
+                                    INVERSION STATUS
+                                </span>
+
+                                <p>
+                                    Current atmospheric stability
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-temperature-low"></i>
+
+                        </div>
+
+
+                        <div class="atmospheric-status-value">
+                            STRONG
+                        </div>
+
+
+                        <span class="status-description">
+                            Pollution trapping conditions detected
+                        </span>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Severity
+                            </span>
+
+                            <strong>
+                                HIGH
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Duration
+                            </span>
+
+                            <strong>
+                                6 hours
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PBL -->
+
+                    <article class="card atmospheric-status-card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-label">
+                                    PBL HEIGHT
+                                </span>
+
+                                <p>
+                                    Planetary boundary layer
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrows-down-to-line"></i>
+
+                        </div>
+
+
+                        <div class="atmospheric-status-value">
+                            180 m
+                        </div>
+
+
+                        <span class="status-description">
+                            Shallow near-surface mixing layer
+                        </span>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Condition
+                            </span>
+
+                            <strong>
+                                LOW
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Forecast
+                            </span>
+
+                            <strong>
+                                ↓ 20m
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- VENTILATION -->
+
+                    <article class="card atmospheric-status-card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-label">
+                                    VENTILATION
+                                </span>
+
+                                <p>
+                                    Atmospheric dispersion
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-wind"></i>
+
+                        </div>
+
+
+                        <div class="atmospheric-status-value">
+                            LOW
+                        </div>
+
+
+                        <span class="status-description">
+                            Poor pollutant dispersion expected
+                        </span>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Wind Speed
+                            </span>
+
+                            <strong>
+                                1.4 m/s
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-row">
+
+                            <span>
+                                Risk
+                            </span>
+
+                            <strong>
+                                HIGH
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     INVERSION SEVERITY
+                ================================================== -->
+
+                <section class="two-column-grid">
+
+
+                    <!-- SEVERITY INDEX -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Inversion Severity Index
+                                </span>
+
+                                <p>
+                                    Combined atmospheric stability indicator
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-gauge-high"></i>
+
+                        </div>
+
+
+                        <div class="severity-index">
+
+
+                            <div class="severity-score">
+
+                                <strong>
+                                    82
+                                </strong>
+
+                                <span>
+                                    / 100
+                                </span>
+
+                            </div>
+
+
+                            <div class="severity-label">
+                                STRONG INVERSION
+                            </div>
+
+
+                            <div class="severity-meter">
+
+                                <span style="width:82%;"></span>
+
+                            </div>
+
+
+                            <div class="severity-scale">
+
+                                <span>
+                                    None
+                                </span>
+
+                                <span>
+                                    Weak
+                                </span>
+
+                                <span>
+                                    Moderate
+                                </span>
+
+                                <span>
+                                    Strong
+                                </span>
+
+                                <span>
+                                    Extreme
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="severity-components">
+
+
+                            <div>
+
+                                <span>
+                                    Temperature Gradient
+                                </span>
+
+                                <strong>
+                                    High
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Inversion Depth
+                                </span>
+
+                                <strong>
+                                    260 m
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Inversion Duration
+                                </span>
+
+                                <strong>
+                                    6 hrs
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Current PM2.5
+                                </span>
+
+                                <strong>
+                                    221 µg/m³
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- VENTILATION COEFFICIENT -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Ventilation Coefficient
+                                </span>
+
+                                <p>
+                                    Mixing height × mean wind speed
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-wind"></i>
+
+                        </div>
+
+
+                        <div class="ventilation-display">
+
+
+                            <div class="ventilation-value">
+
+                                <strong>
+                                    252
+                                </strong>
+
+                                <span>
+                                    m²/s
+                                </span>
+
+                            </div>
+
+
+                            <div class="ventilation-status">
+                                LOW DISPERSION
+                            </div>
+
+                        </div>
+
+
+                        <div class="ventilation-scale">
+
+
+                            <div class="ventilation-zone very-poor">
+                                <span>
+                                    Very Poor
+                                </span>
+                            </div>
+
+
+                            <div class="ventilation-zone poor">
+                                <span>
+                                    Poor
+                                </span>
+                            </div>
+
+
+                            <div class="ventilation-zone moderate">
+                                <span>
+                                    Moderate
+                                </span>
+                            </div>
+
+
+                            <div class="ventilation-zone good">
+                                <span>
+                                    Good
+                                </span>
+                            </div>
+
+
+                            <div class="ventilation-zone excellent">
+                                <span>
+                                    Excellent
+                                </span>
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="notice">
+
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+
+                            <p>
+                                Low ventilation conditions indicate
+                                increased potential for near-surface
+                                pollution accumulation.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     TEMPERATURE PROFILE
+                ================================================== -->
+
+                <section class="card large-chart-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                Atmospheric Vertical Profile
+                            </span>
+
+                            <p>
+                                Temperature versus altitude and inversion structure
+                            </p>
+
+                        </div>
+
+
+                        <div class="chart-controls">
+
+
+                            <button
+                                type="button"
+                                class="chart-tab active"
+                            >
+                                Temperature
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                Inversion
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                PBL
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="temperatureProfileChart"
+                        class="chart-container large"
+                    >
+
+                        <div class="chart-placeholder">
+
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+
+                            <strong>
+                                Temperature vs Altitude Profile
+                            </strong>
+
+
+                            <span>
+                                Vertical atmospheric profile visualization
+                                will be rendered here.
+                            </span>
+
+
+                            <small>
+                                JavaScript chart integration will be added later.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-summary">
+
+
+                        <div>
+
+                            <span>
+                                Surface Temperature
+                            </span>
+
+                            <strong>
+                                17.2°C
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Inversion Base
+                            </span>
+
+                            <strong>
+                                80 m
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Inversion Top
+                            </span>
+
+                            <strong>
+                                340 m
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                PBL Height
+                            </span>
+
+                            <strong>
+                                180 m
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Confidence
+                            </span>
+
+                            <strong>
+                                Medium
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     72-HOUR PBL FORECAST
+                ================================================== -->
+
+                <section class="card large-chart-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                72-Hour PBL Height Forecast
+                            </span>
+
+                            <p>
+                                Expected boundary-layer growth and suppression
+                            </p>
+
+                        </div>
+
+
+                        <span class="status-badge medium">
+                            FORECAST
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="pblForecastChart"
+                        class="chart-container"
+                    >
+
+                        <div class="chart-placeholder">
+
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+
+                            <strong>
+                                PBL Height Forecast
+                            </strong>
+
+
+                            <span>
+                                72-hour planetary boundary layer trajectory
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="forecast-summary">
+
+
+                        <div>
+
+                            <span>
+                                NOW
+                            </span>
+
+                            <strong>
+                                180m
+                            </strong>
+
+                            <small>
+                                Low
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                +6H
+                            </span>
+
+                            <strong>
+                                150m
+                            </strong>
+
+                            <small>
+                                Very Low
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                +12H
+                            </span>
+
+                            <strong>
+                                130m
+                            </strong>
+
+                            <small>
+                                Very Low
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                +24H
+                            </span>
+
+                            <strong>
+                                220m
+                            </strong>
+
+                            <small>
+                                Recovering
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                +48H
+                            </span>
+
+                            <strong>
+                                270m
+                            </strong>
+
+                            <small>
+                                Moderate
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                +72H
+                            </span>
+
+                            <strong>
+                                310m
+                            </strong>
+
+                            <small>
+                                Improved
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     72-HOUR INVERSION TIMELINE
+                ================================================== -->
+
+                <section class="card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                72-Hour Inversion Timeline
+                            </span>
+
+                            <p>
+                                Predicted inversion strength and duration
+                            </p>
+
+                        </div>
+
+
+                        <span class="status-badge medium">
+                            DYNAMIC
+                        </span>
+
+                    </div>
+
+
+                    <div class="inversion-timeline">
+
+
+                        <!-- NOW -->
+
+                        <article class="inversion-period strong">
+
+
+                            <div class="period-time">
+                                NOW
+                            </div>
+
+
+                            <div class="period-indicator">
+                                STRONG
+                            </div>
+
+
+                            <p>
+                                Strong trapping conditions
+                            </p>
+
+
+                            <span>
+                                180m PBL
+                            </span>
+
+                        </article>
+
+
+                        <!-- +6 -->
+
+                        <article class="inversion-period extreme">
+
+
+                            <div class="period-time">
+                                +6H
+                            </div>
+
+
+                            <div class="period-indicator">
+                                EXTREME
+                            </div>
+
+
+                            <p>
+                                Maximum pollution trapping
+                            </p>
+
+
+                            <span>
+                                150m PBL
+                            </span>
+
+                        </article>
+
+
+                        <!-- +12 -->
+
+                        <article class="inversion-period extreme">
+
+
+                            <div class="period-time">
+                                +12H
+                            </div>
+
+
+                            <div class="period-indicator">
+                                EXTREME
+                            </div>
+
+
+                            <p>
+                                Continued stable conditions
+                            </p>
+
+
+                            <span>
+                                130m PBL
+                            </span>
+
+                        </article>
+
+
+                        <!-- +24 -->
+
+                        <article class="inversion-period moderate">
+
+
+                            <div class="period-time">
+                                +24H
+                            </div>
+
+
+                            <div class="period-indicator">
+                                MODERATE
+                            </div>
+
+
+                            <p>
+                                Daytime mixing improves
+                            </p>
+
+
+                            <span>
+                                220m PBL
+                            </span>
+
+                        </article>
+
+
+                        <!-- +48 -->
+
+                        <article class="inversion-period moderate">
+
+
+                            <div class="period-time">
+                                +48H
+                            </div>
+
+
+                            <div class="period-indicator">
+                                MODERATE
+                            </div>
+
+
+                            <p>
+                                Gradual atmospheric recovery
+                            </p>
+
+
+                            <span>
+                                270m PBL
+                            </span>
+
+                        </article>
+
+
+                        <!-- +72 -->
+
+                        <article class="inversion-period weak">
+
+
+                            <div class="period-time">
+                                +72H
+                            </div>
+
+
+                            <div class="period-indicator">
+                                WEAK
+                            </div>
+
+
+                            <p>
+                                Improved dispersion conditions
+                            </p>
+
+
+                            <span>
+                                310m PBL
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     METEOROLOGICAL CONDITIONS
+                ================================================== -->
+
+                <section class="two-column-grid">
+
+
+                    <!-- CURRENT WEATHER -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Current Meteorological Conditions
+                                </span>
+
+                                <p>
+                                    Surface atmospheric state
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-cloud-sun"></i>
+
+                        </div>
+
+
+                        <div class="weather-metrics">
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-temperature-half"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Temperature
+                                    </span>
+
+                                    <strong>
+                                        17.2°C
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-droplet"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Relative Humidity
+                                    </span>
+
+                                    <strong>
+                                        79%
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-wind"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Wind Speed
+                                    </span>
+
+                                    <strong>
+                                        1.4 m/s
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-compass"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Wind Direction
+                                    </span>
+
+                                    <strong>
+                                        NW
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-cloud-rain"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Rainfall
+                                    </span>
+
+                                    <strong>
+                                        0.0 mm
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="weather-metric">
+
+
+                                <i class="fa-solid fa-gauge"></i>
+
+
+                                <div>
+
+                                    <span>
+                                        Pressure
+                                    </span>
+
+                                    <strong>
+                                        1014 hPa
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ATMOSPHERIC EFFECT -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Pollution Accumulation Risk
+                                </span>
+
+                                <p>
+                                    Atmospheric impact assessment
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+
+                        <div class="accumulation-risk">
+
+
+                            <div class="risk-score">
+
+                                <strong>
+                                    86
+                                </strong>
+
+                                <span>
+                                    / 100
+                                </span>
+
+                            </div>
+
+
+                            <div class="risk-status">
+                                VERY HIGH
+                            </div>
+
+
+                            <p>
+
+                                Strong atmospheric stability,
+                                shallow PBL and weak winds are
+                                favorable for near-surface pollutant
+                                accumulation.
+
+                            </p>
+
+
+                            <div class="risk-components">
+
+
+                                <div>
+
+                                    <span>
+                                        Inversion
+                                    </span>
+
+                                    <strong>
+                                        HIGH
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        PBL
+                                    </span>
+
+                                    <strong>
+                                        HIGH
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Wind
+                                    </span>
+
+                                    <strong>
+                                        HIGH
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Humidity
+                                    </span>
+
+                                    <strong>
+                                        MEDIUM
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     ATMOSPHERIC ANALYSIS
+                ================================================== -->
+
+                <section class="card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                Atmospheric Interpretation
+                            </span>
+
+                            <p>
+                                Current physical conditions affecting dispersion
+                            </p>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+
+                    <div class="interpretation-grid">
+
+
+                        <article class="interpretation-item">
+
+
+                            <div class="interpretation-icon">
+
+                                <i class="fa-solid fa-temperature-low"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Strong inversion is present
+                                </strong>
+
+                                <p>
+                                    The current atmospheric structure
+                                    indicates stable conditions that can
+                                    suppress vertical pollutant mixing.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="interpretation-item">
+
+
+                            <div class="interpretation-icon">
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    PBL is shallow
+                                </strong>
+
+                                <p>
+                                    A low boundary-layer height reduces the
+                                    effective volume available for near-surface
+                                    pollutant dispersion.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="interpretation-item">
+
+
+                            <div class="interpretation-icon">
+
+                                <i class="fa-solid fa-wind"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Weak winds limit dispersion
+                                </strong>
+
+                                <p>
+                                    Low wind speed reduces horizontal
+                                    transport away from pollution hotspots.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="interpretation-item">
+
+
+                            <div class="interpretation-icon">
+
+                                <i class="fa-solid fa-droplet"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Elevated humidity is present
+                                </strong>
+
+                                <p>
+                                    Humidity and fog conditions are being
+                                    considered in the current atmospheric
+                                    risk assessment.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     OPERATIONAL RECOMMENDATION
+                ================================================== -->
+
+                <section class="two-column-grid">
+
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Operational Assessment
+                                </span>
+
+                                <p>
+                                    Atmospheric conditions and pollution risk
+                                </p>
+
+                            </div>
+
+
+                            <span class="status-badge severe">
+                                HIGH RISK
+                            </span>
+
+                        </div>
+
+
+                        <div class="assessment-box">
+
+
+                            <h3>
+                                Poor dispersion conditions expected overnight
+                            </h3>
+
+
+                            <p>
+
+                                The combination of strong inversion,
+                                shallow PBL, low wind speed and elevated
+                                PM2.5 indicates a high potential for
+                                overnight pollutant accumulation.
+
+                            </p>
+
+
+                            <div class="assessment-tags">
+
+
+                                <span>
+                                    Strong Inversion
+                                </span>
+
+
+                                <span>
+                                    Low PBL
+                                </span>
+
+
+                                <span>
+                                    Weak Wind
+                                </span>
+
+
+                                <span>
+                                    High PM2.5
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Recommended Monitoring
+                                </span>
+
+                                <p>
+                                    Suggested next steps
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+
+                        <div class="recommendation-list">
+
+
+                            <div class="recommendation-item">
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                                <div>
+
+                                    <strong>
+                                        Monitor overnight AQI
+                                    </strong>
+
+                                    <span>
+                                        Track PM2.5 accumulation during
+                                        low-mixing periods.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="recommendation-item">
+
+                                <i class="fa-solid fa-fire"></i>
+
+                                <div>
+
+                                    <strong>
+                                        Monitor regional transport
+                                    </strong>
+
+                                    <span>
+                                        Compare atmospheric conditions
+                                        with fire-plume movement.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="recommendation-item">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <div>
+
+                                    <strong>
+                                        Watch high-risk hotspots
+                                    </strong>
+
+                                    <span>
+                                        Prioritize areas with low ventilation
+                                        and elevated PM2.5.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     RELATED MODULES
+                ================================================== -->
+
+                <section class="card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                Continue Atmospheric Analysis
+                            </span>
+
+                            <p>
+                                Explore connected AirShield intelligence modules
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="related-module-grid">
+
+
+                        <a
+                            href="aqi-forecast.html"
+                            class="related-module"
+                        >
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    AQI Forecast
+                                </strong>
+
+                                <small>
+                                    View 72-hour AQI prediction
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="fire-plume.html"
+                            class="related-module"
+                        >
+
+                            <i class="fa-solid fa-fire"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    Fire & Plume
+                                </strong>
+
+                                <small>
+                                    Analyse regional smoke transport
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="pollutants.html"
+                            class="related-module"
+                        >
+
+                            <i class="fa-solid fa-vial"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    Pollutants
+                                </strong>
+
+                                <small>
+                                    Compare pollutant concentrations
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="alerts.html"
+                            class="related-module"
+                        >
+
+                            <i class="fa-solid fa-bell"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    Alerts
+                                </strong>
+
+                                <small>
+                                    Review atmospheric risk alerts
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     FOOTER
+                ================================================== -->
+
+                <footer class="footer">
+
+
+                    <div>
+
+                        <strong>
+                            AIRSHIELD NCR
+                        </strong>
+
+                        <span>
+                            Atmospheric Intelligence & Decision Support
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            SIH 2026 Prototype
+                        </span>
+
+                        <span>
+                            ·
+                        </span>
+
+                        <span>
+                            Inversion & PBL Intelligence
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DEMONSTRATION DATA
+                        </span>
+
+                    </div>
+
+                </footer>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         SHARED JAVASCRIPT
+    ========================================================== -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

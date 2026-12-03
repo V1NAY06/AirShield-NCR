@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =========================================================
+         DOCUMENT SETTINGS
+    ========================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="AirShield NCR - 72 Hour AQI Forecast"
+    >
+
+    <title>
+        AirShield NCR | AQI Forecast
+    </title>
+
+
+    <!-- =========================================================
+         FONT
+    ========================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         ICONS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- =========================================================
+         GLOBAL CSS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         APPLICATION
+    ========================================================== -->
+
+    <div class="app">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+
+            <!-- BRAND -->
+
+            <div class="sidebar-brand">
+
+                <a
+                    href="index.html"
+                    class="brand-link"
+                >
+
+                    <div class="brand-icon">
+
+                        <i class="fa-solid fa-wind"></i>
+
+                    </div>
+
+
+                    <div class="brand-content">
+
+                        <h1>
+                            AIRSHIELD NCR
+                        </h1>
+
+                        <p>
+                            ATMOSPHERIC INTELLIGENCE
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="sidebar-nav">
+
+
+                <!-- COMMAND CENTER -->
+
+                <div class="nav-group">
+
+                    <div class="nav-group-title">
+                        COMMAND CENTER
+                    </div>
+
+
+                    <a
+                        href="index.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>
+                            Overview
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="nav-link active"
+                    >
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <span>
+                            AQI Forecast
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="pollutants.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-vial"></i>
+
+                        <span>
+                            Pollutants
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="inversion-pbl.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <span>
+                            Inversion & PBL
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="fire-plume.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-fire"></i>
+
+                        <span>
+                            Fire & Plume
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="hotspots.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <span>
+                            Hotspots
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="source-attribution.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                        <span>
+                            Source Attribution
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- DECISION SUPPORT -->
+
+                <div class="nav-group">
+
+                    <div class="nav-group-title">
+                        DECISION SUPPORT
+                    </div>
+
+
+                    <a
+                        href="scenario-simulator.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-sliders"></i>
+
+                        <span>
+                            Scenario Simulator
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="alerts.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        <span>
+                            Alerts
+                        </span>
+
+                        <span class="nav-badge">
+                            4
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="validation.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <span>
+                            Validation
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="system-health.html"
+                        class="nav-link"
+                    >
+
+                        <i class="fa-solid fa-server"></i>
+
+                        <span>
+                            System Health
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <a
+                    href="settings.html"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>
+                        Settings
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="help.html"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    <span>
+                        Help
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Toggle sidebar"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="mobile-menu"
+                        id="mobileMenu"
+                        aria-label="Open menu"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+
+                    <div class="page-context">
+
+                        <span>
+                            FORECAST ENGINE
+                        </span>
+
+                        <h2>
+                            72-Hour AQI Forecast
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+
+                    <div class="live-status">
+
+                        <span class="live-dot"></span>
+
+                        <span>
+                            LIVE MODEL
+                        </span>
+
+                    </div>
+
+
+                    <div class="topbar-metric">
+
+                        <small>
+                            FORECAST HORIZON
+                        </small>
+
+                        <strong>
+                            72 HOURS
+                        </strong>
+
+                    </div>
+
+
+                    <div class="topbar-metric">
+
+                        <small>
+                            LAST RUN
+                        </small>
+
+                        <strong>
+                            09:30 AM
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="alerts.html"
+                        class="topbar-icon"
+                        aria-label="Alerts"
+                    >
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span>
+                            4
+                        </span>
+
+                    </a>
+
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            A
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong>
+                                Authority
+                            </strong>
+
+                            <small>
+                                Operations
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+
+            <div class="page">
+
+
+                <!-- =================================================
+                     PAGE HEADER
+                ================================================== -->
+
+                <section class="page-header">
+
+
+                    <div class="page-header-content">
+
+                        <div class="eyebrow">
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            PREDICTIVE INTELLIGENCE
+
+                        </div>
+
+
+                        <h1>
+                            72-Hour Air Quality Forecast
+                        </h1>
+
+
+                        <p>
+                            Hourly AQI prediction across Delhi NCR with
+                            forecast confidence, uncertainty and
+                            atmospheric driver analysis.
+                        </p>
+
+                    </div>
+
+
+                    <div class="page-header-actions">
+
+                        <button
+                            type="button"
+                            class="button secondary"
+                        >
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            72 Hours
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="button primary"
+                        >
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Export Forecast
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     FORECAST STATUS CARDS
+                ================================================== -->
+
+                <section class="kpi-grid">
+
+
+                    <!-- CURRENT -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                CURRENT AQI
+                            </span>
+
+                            <i class="fa-solid fa-gauge-high"></i>
+
+                        </div>
+
+
+                        <strong>
+                            382
+                        </strong>
+
+
+                        <small>
+                            Very Poor
+                        </small>
+
+                    </article>
+
+
+                    <!-- +6 -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                +6 HOURS
+                            </span>
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        </div>
+
+
+                        <strong>
+                            398
+                        </strong>
+
+
+                        <small>
+                            Very Poor
+                        </small>
+
+                    </article>
+
+
+                    <!-- +12 -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                +12 HOURS
+                            </span>
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        </div>
+
+
+                        <strong>
+                            407
+                        </strong>
+
+
+                        <small>
+                            Severe trend
+                        </small>
+
+                    </article>
+
+
+                    <!-- +24 -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                +24 HOURS
+                            </span>
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+
+                        <strong>
+                            415
+                        </strong>
+
+
+                        <small>
+                            High risk
+                        </small>
+
+                    </article>
+
+
+                    <!-- +48 -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                +48 HOURS
+                            </span>
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                        </div>
+
+
+                        <strong>
+                            395
+                        </strong>
+
+
+                        <small>
+                            Very Poor
+                        </small>
+
+                    </article>
+
+
+                    <!-- +72 -->
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+
+                            <span>
+                                +72 HOURS
+                            </span>
+
+                            <i class="fa-solid fa-forward"></i>
+
+                        </div>
+
+
+                        <strong>
+                            421
+                        </strong>
+
+
+                        <small>
+                            High risk
+                        </small>
+
+                    </article>
+
+
+                </section>
+
+
+                <!-- =================================================
+                     MAIN FORECAST AREA
+                ================================================== -->
+
+                <section class="card large-chart-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                Forecast Trajectory
+                            </span>
+
+                            <p>
+                                Hourly AQI prediction with uncertainty range
+                            </p>
+
+                        </div>
+
+
+                        <!-- METRIC SWITCH -->
+
+                        <div class="chart-tabs">
+
+
+                            <button
+                                type="button"
+                                class="chart-tab active"
+                            >
+                                AQI
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                PM2.5
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                PM10
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                O3
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="chart-tab"
+                            >
+                                NO2
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHART -->
+
+                    <div
+                        id="aqiForecastChart"
+                        class="chart-container large"
+                    >
+
+                        <div class="chart-placeholder">
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+
+                            <strong>
+                                72-Hour Forecast Chart
+                            </strong>
+
+
+                            <span>
+                                Hourly forecast, observed values and
+                                uncertainty band will be rendered here.
+                            </span>
+
+
+                            <small>
+                                JavaScript chart engine will be connected later.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHART LEGEND -->
+
+                    <div class="chart-legend">
+
+
+                        <span>
+
+                            <i class="legend-line forecast-line"></i>
+
+                            Forecast
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="legend-line uncertainty-line"></i>
+
+                            Uncertainty
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="legend-line threshold-line"></i>
+
+                            High-Risk Threshold
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="legend-marker"></i>
+
+                            Current Time
+
+                        </span>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================================
+                     FORECAST ANALYSIS
+                ================================================== -->
+
+                <section class="two-column-grid">
+
+
+                    <!-- FORECAST CONFIDENCE -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Forecast Confidence
+                                </span>
+
+                                <p>
+                                    Reliability indicators
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+
+                        <!-- OVERALL -->
+
+                        <div class="confidence-summary">
+
+
+                            <div class="confidence-score">
+
+                                <strong>
+                                    76%
+                                </strong>
+
+                                <span>
+                                    overall confidence
+                                </span>
+
+                            </div>
+
+
+                            <span class="status-badge medium">
+                                MEDIUM
+                            </span>
+
+                        </div>
+
+
+                        <!-- PROGRESS -->
+
+                        <div class="confidence-bar">
+
+                            <span
+                                style="width:76%;"
+                            ></span>
+
+                        </div>
+
+
+                        <!-- COMPONENTS -->
+
+                        <div class="confidence-list">
+
+
+                            <div class="confidence-item">
+
+                                <span>
+                                    Weather Inputs
+                                </span>
+
+                                <strong>
+                                    82%
+                                </strong>
+
+                                <div class="mini-progress">
+
+                                    <span
+                                        style="width:82%;"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="confidence-item">
+
+                                <span>
+                                    Historical Pattern
+                                </span>
+
+                                <strong>
+                                    88%
+                                </strong>
+
+                                <div class="mini-progress">
+
+                                    <span
+                                        style="width:88%;"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="confidence-item">
+
+                                <span>
+                                    Atmospheric Dynamics
+                                </span>
+
+                                <strong>
+                                    71%
+                                </strong>
+
+                                <div class="mini-progress">
+
+                                    <span
+                                        style="width:71%;"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="confidence-item">
+
+                                <span>
+                                    Regional Transport
+                                </span>
+
+                                <strong>
+                                    67%
+                                </strong>
+
+                                <div class="mini-progress">
+
+                                    <span
+                                        style="width:67%;"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="confidence-item">
+
+                                <span>
+                                    Fire Activity
+                                </span>
+
+                                <strong>
+                                    89%
+                                </strong>
+
+                                <div class="mini-progress">
+
+                                    <span
+                                        style="width:89%;"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- RISK WINDOWS -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Forecast Risk Windows
+                                </span>
+
+                                <p>
+                                    Periods requiring attention
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+
+                        <div class="risk-window-list">
+
+
+                            <article class="risk-window critical">
+
+
+                                <div class="risk-time">
+
+                                    <span>
+                                        02:00 – 08:00
+                                    </span>
+
+                                    <strong>
+                                        CRITICAL
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="risk-description">
+
+                                    Strong inversion + low mixing
+                                    conditions expected.
+
+                                </div>
+
+
+                                <div class="risk-value">
+
+                                    Expected AQI
+
+                                    <strong>
+                                        410+
+                                    </strong>
+
+                                </div>
+
+
+                            </article>
+
+
+                            <article class="risk-window high">
+
+
+                                <div class="risk-time">
+
+                                    <span>
+                                        18:00 – 00:00
+                                    </span>
+
+                                    <strong>
+                                        HIGH
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="risk-description">
+
+                                    Evening pollution accumulation
+                                    may increase PM2.5.
+
+                                </div>
+
+
+                                <div class="risk-value">
+
+                                    Expected AQI
+
+                                    <strong>
+                                        390+
+                                    </strong>
+
+                                </div>
+
+
+                            </article>
+
+
+                            <article class="risk-window moderate">
+
+
+                                <div class="risk-time">
+
+                                    <span>
+                                        10:00 – 15:00
+                                    </span>
+
+                                    <strong>
+                                        MODERATE
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="risk-description">
+
+                                    Daytime mixing may temporarily
+                                    improve dispersion.
+
+                                </div>
+
+
+                                <div class="risk-value">
+
+                                    Expected AQI
+
+                                    <strong>
+                                        350–380
+                                    </strong>
+
+                                </div>
+
+
+                            </article>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     FORECAST DRIVER TIMELINE
+                ================================================== -->
+
+                <section class="card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                Forecast Driver Timeline
+                            </span>
+
+                            <p>
+                                Expected atmospheric conditions over the next 72 hours
+                            </p>
+
+                        </div>
+
+
+                        <span class="status-badge medium">
+                            DYNAMIC
+                        </span>
+
+                    </div>
+
+
+                    <div class="forecast-timeline">
+
+
+                        <!-- NOW -->
+
+                        <article class="forecast-time-block active">
+
+
+                            <div class="time-marker">
+                                NOW
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Strong inversion
+                                </strong>
+
+
+                                <p>
+                                    Low PBL and weak surface wind.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        PBL 180m
+                                    </span>
+
+                                    <span>
+                                        Wind 1.4m/s
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 6 HOURS -->
+
+                        <article class="forecast-time-block">
+
+
+                            <div class="time-marker">
+                                +6H
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Persistent stagnation
+                                </strong>
+
+
+                                <p>
+                                    Poor ventilation continues.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        Ventilation Low
+                                    </span>
+
+                                    <span>
+                                        PM2.5 ↑
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 12 HOURS -->
+
+                        <article class="forecast-time-block">
+
+
+                            <div class="time-marker">
+                                +12H
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Regional inflow
+                                </strong>
+
+
+                                <p>
+                                    Northwest transport signal increases.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        NW → NCR
+                                    </span>
+
+                                    <span>
+                                        Fire Risk
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 24 HOURS -->
+
+                        <article class="forecast-time-block">
+
+
+                            <div class="time-marker">
+                                +24H
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Peak pollution risk
+                                </strong>
+
+
+                                <p>
+                                    AQI expected to remain in high-risk range.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        AQI 415
+                                    </span>
+
+                                    <span>
+                                        PM2.5 High
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 48 HOURS -->
+
+                        <article class="forecast-time-block">
+
+
+                            <div class="time-marker">
+                                +48H
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Gradual recovery
+                                </strong>
+
+
+                                <p>
+                                    Improved atmospheric mixing expected.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        PBL ↑
+                                    </span>
+
+                                    <span>
+                                        AQI ↓
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 72 HOURS -->
+
+                        <article class="forecast-time-block">
+
+
+                            <div class="time-marker">
+                                +72H
+                            </div>
+
+
+                            <div class="timeline-content">
+
+
+                                <strong>
+                                    Uncertainty increases
+                                </strong>
+
+
+                                <p>
+                                    Longer horizon introduces additional uncertainty.
+                                </p>
+
+
+                                <div class="timeline-tags">
+
+                                    <span>
+                                        Confidence Medium
+                                    </span>
+
+                                    <span>
+                                        Monitor
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     CATEGORY FORECAST
+                ================================================== -->
+
+                <section class="card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-title">
+                                AQI Category Outlook
+                            </span>
+
+                            <p>
+                                Forecast category distribution by period
+                            </p>
+
+                        </div>
+
+
+                        <a
+                            href="alerts.html"
+                            class="card-link"
+                        >
+
+                            View Alerts
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="category-forecast">
+
+
+                        <article class="category-card very-poor">
+
+
+                            <span>
+                                NEXT 6 HOURS
+                            </span>
+
+
+                            <strong>
+                                VERY POOR
+                            </strong>
+
+
+                            <div class="category-value">
+                                AQI 398
+                            </div>
+
+
+                            <small>
+                                High confidence
+                            </small>
+
+                        </article>
+
+
+                        <article class="category-card severe">
+
+
+                            <span>
+                                6–24 HOURS
+                            </span>
+
+
+                            <strong>
+                                SEVERE
+                            </strong>
+
+
+                            <div class="category-value">
+                                AQI 407–415
+                            </div>
+
+
+                            <small>
+                                Medium confidence
+                            </small>
+
+                        </article>
+
+
+                        <article class="category-card very-poor">
+
+
+                            <span>
+                                24–48 HOURS
+                            </span>
+
+
+                            <strong>
+                                VERY POOR
+                            </strong>
+
+
+                            <div class="category-value">
+                                AQI 395–405
+                            </div>
+
+
+                            <small>
+                                Medium confidence
+                            </small>
+
+                        </article>
+
+
+                        <article class="category-card severe">
+
+
+                            <span>
+                                48–72 HOURS
+                            </span>
+
+
+                            <strong>
+                                SEVERE TREND
+                            </strong>
+
+
+                            <div class="category-value">
+                                AQI 410+
+                            </div>
+
+
+                            <small>
+                                Lower confidence
+                            </small>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     TOP FORECAST DRIVERS
+                ================================================== -->
+
+                <section class="two-column-grid">
+
+
+                    <!-- DRIVERS -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Top Forecast Drivers
+                                </span>
+
+                                <p>
+                                    Factors influencing the prediction
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-brain"></i>
+
+                        </div>
+
+
+                        <div class="driver-ranking">
+
+
+                            <article class="forecast-driver">
+
+                                <span class="driver-rank">
+                                    01
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Temperature Inversion
+                                    </strong>
+
+                                    <p>
+                                        Strong atmospheric stability.
+                                    </p>
+
+                                </div>
+
+
+                                <span class="driver-score">
+                                    34%
+                                </span>
+
+                            </article>
+
+
+                            <article class="forecast-driver">
+
+                                <span class="driver-rank">
+                                    02
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        PBL Suppression
+                                    </strong>
+
+                                    <p>
+                                        Reduced vertical mixing.
+                                    </p>
+
+                                </div>
+
+
+                                <span class="driver-score">
+                                    27%
+                                </span>
+
+                            </article>
+
+
+                            <article class="forecast-driver">
+
+                                <span class="driver-rank">
+                                    03
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Northwest Transport
+                                    </strong>
+
+                                    <p>
+                                        Regional pollution inflow.
+                                    </p>
+
+                                </div>
+
+
+                                <span class="driver-score">
+                                    21%
+                                </span>
+
+                            </article>
+
+
+                            <article class="forecast-driver">
+
+                                <span class="driver-rank">
+                                    04
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Weak Wind
+                                    </strong>
+
+                                    <p>
+                                        Lower horizontal dispersion.
+                                    </p>
+
+                                </div>
+
+
+                                <span class="driver-score">
+                                    18%
+                                </span>
+
+                            </article>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NEXT ACTION -->
+
+                    <article class="card">
+
+
+                        <div class="card-header">
+
+
+                            <div>
+
+                                <span class="card-title">
+                                    Forecast Decision Summary
+                                </span>
+
+                                <p>
+                                    Operational interpretation
+                                </p>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+
+                        <div class="decision-summary">
+
+
+                            <div class="decision-status">
+                                HIGH RISK
+                            </div>
+
+
+                            <h3>
+                                Pollution accumulation likely overnight
+                            </h3>
+
+
+                            <p>
+                                The forecast indicates elevated PM2.5
+                                during periods of strong atmospheric
+                                stability, reduced PBL height and
+                                regional inflow.
+                            </p>
+
+
+                            <div class="decision-actions">
+
+
+                                <a
+                                    href="alerts.html"
+                                    class="button primary"
+                                >
+
+                                    Review Alerts
+
+                                </a>
+
+
+                                <a
+                                    href="scenario-simulator.html"
+                                    class="button secondary"
+                                >
+
+                                    Simulate Actions
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     FORECAST NOTES
+                ================================================== -->
+
+                <section class="card information-card">
+
+
+                    <div class="information-icon">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Forecast Interpretation
+                        </strong>
+
+
+                        <p>
+                            Forecast confidence can vary with rapidly
+                            changing weather, fire activity, fog,
+                            emission changes and other atmospheric
+                            conditions. Uncertainty should be considered
+                            when making operational decisions.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     FOOTER
+                ================================================== -->
+
+                <footer class="footer">
+
+
+                    <div>
+
+                        <strong>
+                            AIRSHIELD NCR
+                        </strong>
+
+                        <span>
+                            Atmospheric Intelligence & Decision Support
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            SIH 2026 Prototype
+                        </span>
+
+                        <span>
+                            ·
+                        </span>
+
+                        <span>
+                            72-Hour Forecast Engine
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DEMONSTRATION DATA
+                        </span>
+
+                    </div>
+
+                </footer>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         Will be created later.
+    ========================================================== -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

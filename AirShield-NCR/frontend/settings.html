@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | AirShield NCR</title>
+
+    <meta
+        name="description"
+        content="AirShield NCR platform settings, forecast configuration, notification preferences, data sources and display controls."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <a href="index.html" class="brand-link">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+
+                <div class="brand-content">
+                    <strong>AirShield</strong>
+                    <span>NCR Intelligence</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <!-- Command Center -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    COMMAND CENTER
+                </div>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="aqi-forecast.html" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>72H AQI Forecast</span>
+                </a>
+
+                <a href="pollutants.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Pollutants</span>
+                </a>
+
+            </div>
+
+
+            <!-- Atmospheric Intelligence -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    ATMOSPHERIC INTELLIGENCE
+                </div>
+
+                <a href="inversion-pbl.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Inversion &amp; PBL</span>
+                </a>
+
+                <a href="fire-plume.html" class="nav-link">
+                    <i class="fa-solid fa-smog"></i>
+                    <span>Fire &amp; Plume</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>NCR Hotspots</span>
+                </a>
+
+                <a href="source-attribution.html" class="nav-link">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Source Attribution</span>
+                </a>
+
+            </div>
+
+
+            <!-- Decision Support -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    DECISION SUPPORT
+                </div>
+
+                <a href="scenario-simulator.html" class="nav-link">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Scenario Simulator</span>
+                    <span class="nav-badge">LAB</span>
+                </a>
+
+                <a href="alerts.html" class="nav-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts &amp; GRAP</span>
+                    <span class="nav-badge">5</span>
+                </a>
+
+            </div>
+
+
+            <!-- Model & Validation -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    MODEL &amp; VALIDATION
+                </div>
+
+                <a href="validation.html" class="nav-link">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Validation</span>
+                </a>
+
+                <a href="system-health.html" class="nav-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>System Health</span>
+                </a>
+
+            </div>
+
+
+            <!-- System -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    SYSTEM
+                </div>
+
+                <a href="settings.html" class="nav-link active">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help &amp; Documentation</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+
+                <span class="live-dot"></span>
+
+                <div>
+                    <strong>Configuration Ready</strong>
+                    <span>All settings services online</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-context">
+
+                    <span class="page-context-label">
+                        System
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <span>
+                        Settings
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <span>Configuration Service Online</span>
+                </div>
+
+                <div class="topbar-metric">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Saved: 10:11 IST</span>
+                </div>
+
+                <button
+                    class="topbar-icon"
+                    type="button"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AS
+                    </div>
+
+                    <div class="user-details">
+                        <strong>AirShield Admin</strong>
+                        <span>Configuration Console</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================================
+             PAGE
+        ========================================================== -->
+        <section class="page">
+
+            <!-- Page Header -->
+            <div class="page-header">
+
+                <div class="page-header-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-gear"></i>
+                        PLATFORM CONFIGURATION
+                    </div>
+
+                    <h1>System Settings</h1>
+
+                    <p>
+                        Configure forecast preferences, notification rules,
+                        data sources, map behavior and platform display
+                        options for the AirShield NCR command center.
+                    </p>
+
+                </div>
+
+
+                <div class="page-header-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reset Changes
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SETTINGS SUMMARY
+            ====================================================== -->
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            REGION
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        NCR
+                    </div>
+
+                    <div class="kpi-meta">
+                        Delhi National Capital Region
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            FORECAST WINDOW
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        72H
+                    </div>
+
+                    <div class="kpi-meta">
+                        Standard prediction window
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            UPDATE FREQUENCY
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        1H
+                    </div>
+
+                    <div class="kpi-meta">
+                        Dashboard refresh interval
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            NOTIFICATIONS
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        ON
+                    </div>
+
+                    <div class="kpi-meta">
+                        Critical alerts enabled
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 GENERAL SETTINGS
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- General -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                GENERAL
+                            </div>
+
+                            <h2 class="card-title">
+                                Regional Preferences
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-globe"></i>
+
+                    </div>
+
+
+                    <div class="form-stack">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Monitoring Region
+                            </label>
+
+                            <select class="form-select">
+
+                                <option selected>
+                                    Delhi NCR
+                                </option>
+
+                                <option>
+                                    Delhi
+                                </option>
+
+                                <option>
+                                    Gurugram
+                                </option>
+
+                                <option>
+                                    Noida
+                                </option>
+
+                                <option>
+                                    Ghaziabad
+                                </option>
+
+                                <option>
+                                    Faridabad
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Time Zone
+                            </label>
+
+                            <select class="form-select">
+
+                                <option selected>
+                                    Asia/Kolkata (IST)
+                                </option>
+
+                                <option>
+                                    UTC
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Default Forecast Horizon
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>
+                                    24 Hours
+                                </option>
+
+                                <option>
+                                    48 Hours
+                                </option>
+
+                                <option selected>
+                                    72 Hours
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Default Pollutant
+                            </label>
+
+                            <select class="form-select">
+
+                                <option selected>
+                                    PM2.5
+                                </option>
+
+                                <option>
+                                    PM10
+                                </option>
+
+                                <option>
+                                    NOx
+                                </option>
+
+                                <option>
+                                    O₃
+                                </option>
+
+                                <option>
+                                    AQI
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Dashboard -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                DASHBOARD
+                            </div>
+
+                            <h2 class="card-title">
+                                Display Preferences
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-display"></i>
+
+                    </div>
+
+
+                    <div class="settings-list">
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Auto Refresh
+                                </strong>
+
+                                <span>
+                                    Refresh dashboard data automatically.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Show Uncertainty
+                                </strong>
+
+                                <span>
+                                    Display model confidence alongside forecasts.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Show Source Attribution
+                                </strong>
+
+                                <span>
+                                    Add source contribution overlays to pollution views.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Compact Data Tables
+                                </strong>
+
+                                <span>
+                                    Reduce spacing for high-density operational views.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Reduced Motion
+                                </strong>
+
+                                <span>
+                                    Minimize interface animations and transitions.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FORECAST SETTINGS
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            FORECAST ENGINE
+                        </div>
+
+                        <h2 class="card-title">
+                            Model Configuration
+                        </h2>
+
+                    </div>
+
+                    <span class="status-badge">
+                        CONFIGURED
+                    </span>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Forecast Model
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                Physics + ML Corrected
+                            </option>
+
+                            <option>
+                                Physics Baseline
+                            </option>
+
+                            <option>
+                                ML Baseline
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Spatial Resolution
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                10 km
+                            </option>
+
+                            <option selected>
+                                2 km
+                            </option>
+
+                            <option>
+                                1 km
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Forecast Frequency
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                Hourly
+                            </option>
+
+                            <option>
+                                Every 3 Hours
+                            </option>
+
+                            <option>
+                                Every 6 Hours
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Bias Correction
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                Enabled
+                            </option>
+
+                            <option>
+                                Disabled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-divider"></div>
+
+
+                <div class="settings-list">
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Data Assimilation
+                            </strong>
+
+                            <span>
+                                Incorporate recent observations into model initialization.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Fire Emission Assimilation
+                            </strong>
+
+                            <span>
+                                Incorporate detected biomass-burning activity into the forecast workflow.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Physics-ML Coupling
+                            </strong>
+
+                            <span>
+                                Apply statistical correction after the physics-based forecast.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 ALERT SETTINGS
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            ALERTS
+                        </div>
+
+                        <h2 class="card-title">
+                            Notification Preferences
+                        </h2>
+
+                    </div>
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Critical Alert Threshold
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                AQI &gt; 300
+                            </option>
+
+                            <option selected>
+                                AQI &gt; 350
+                            </option>
+
+                            <option>
+                                AQI &gt; 400
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Notification Channel
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                Dashboard + Email
+                            </option>
+
+                            <option>
+                                Dashboard Only
+                            </option>
+
+                            <option>
+                                Email Only
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-divider"></div>
+
+
+                <div class="settings-list">
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                AQI Escalation Alerts
+                            </strong>
+
+                            <span>
+                                Notify when forecast AQI crosses configured levels.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Inversion Alerts
+                            </strong>
+
+                            <span>
+                                Notify when persistent atmospheric stagnation is detected.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Fire-Plume Alerts
+                            </strong>
+
+                            <span>
+                                Notify when significant upwind plume transport is predicted.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-content">
+
+                            <strong>
+                                Model Confidence Alerts
+                            </strong>
+
+                            <span>
+                                Notify when forecast confidence falls below threshold.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 MAP SETTINGS
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- Map -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                MAP
+                            </div>
+
+                            <h2 class="card-title">
+                                Geospatial Preferences
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-map"></i>
+
+                    </div>
+
+
+                    <div class="form-stack">
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Default Map Layer
+                            </label>
+
+                            <select class="form-select">
+
+                                <option selected>
+                                    AQI
+                                </option>
+
+                                <option>
+                                    PM2.5
+                                </option>
+
+                                <option>
+                                    PM10
+                                </option>
+
+                                <option>
+                                    Fire Hotspots
+                                </option>
+
+                                <option>
+                                    Source Attribution
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Base Map
+                            </label>
+
+                            <select class="form-select">
+
+                                <option selected>
+                                    Standard
+                                </option>
+
+                                <option>
+                                    Satellite
+                                </option>
+
+                                <option>
+                                    Dark
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Default Zoom
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>
+                                    NCR Overview
+                                </option>
+
+                                <option selected>
+                                    Delhi Focus
+                                </option>
+
+                                <option>
+                                    Locality Detail
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Layers -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                MAP LAYERS
+                            </div>
+
+                            <h2 class="card-title">
+                                Layer Visibility
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+
+                    <div class="settings-list">
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Monitoring Stations
+                                </strong>
+
+                                <span>
+                                    Show ground observation locations.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Pollution Hotspots
+                                </strong>
+
+                                <span>
+                                    Display high-concentration areas.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Wind Vectors
+                                </strong>
+
+                                <span>
+                                    Display wind direction and magnitude.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Fire Hotspots
+                                </strong>
+
+                                <span>
+                                    Display satellite-detected fire locations.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Administrative Boundaries
+                                </strong>
+
+                                <span>
+                                    Display NCR and district boundaries.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 DATA SOURCE CONFIGURATION
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            DATA SOURCES
+                        </div>
+
+                        <h2 class="card-title">
+                            Source Configuration
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-plug"></i>
+                        Test Connections
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Source</th>
+                                <th>Purpose</th>
+                                <th>Refresh</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Enabled</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Ground Observations
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    AQI / pollutant measurements
+                                </td>
+
+                                <td>
+                                    1 hour
+                                </td>
+
+                                <td>
+                                    Primary
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Connected
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Meteorological Data
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Wind / temperature / PBL
+                                </td>
+
+                                <td>
+                                    1 hour
+                                </td>
+
+                                <td>
+                                    Primary
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Connected
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Satellite Fire Data
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Fire hotspot detection
+                                </td>
+
+                                <td>
+                                    Pass based
+                                </td>
+
+                                <td>
+                                    High
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Connected
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Emission Inventory
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Emission initialization
+                                </td>
+
+                                <td>
+                                    Scheduled
+                                </td>
+
+                                <td>
+                                    High
+                                </td>
+
+                                <td>
+                                    <span class="status-info">
+                                        Cached
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SECURITY
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                ACCESS
+                            </div>
+
+                            <h2 class="card-title">
+                                Security Preferences
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="settings-list">
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Session Timeout
+                                </strong>
+
+                                <span>
+                                    Automatically end inactive sessions.
+                                </span>
+
+                            </div>
+
+                            <select class="form-select compact-select">
+
+                                <option>
+                                    15 min
+                                </option>
+
+                                <option selected>
+                                    30 min
+                                </option>
+
+                                <option>
+                                    60 min
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Two-Factor Authentication
+                                </strong>
+
+                                <span>
+                                    Add an additional authentication layer.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-content">
+
+                                <strong>
+                                    Login Notifications
+                                </strong>
+
+                                <span>
+                                    Notify administrators about new sign-ins.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- API -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                API
+                            </div>
+
+                            <h2 class="card-title">
+                                API Access
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-key"></i>
+
+                    </div>
+
+
+                    <div class="api-status-box">
+
+                        <div class="api-status-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                API Access Enabled
+                            </strong>
+
+                            <span>
+                                Internal services are authorized to access
+                                configured forecast endpoints.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            API Environment
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                Production
+                            </option>
+
+                            <option>
+                                Staging
+                            </option>
+
+                            <option>
+                                Development
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        class="button button-secondary full-width"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-key"></i>
+                        Manage API Keys
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 DEMO DATA NOTICE
+            ====================================================== -->
+            <div class="card recommendation-card">
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            CONFIGURATION NOTICE
+                        </div>
+
+                        <h2>
+                            Settings shown in this interface are
+                            demonstration controls.
+                        </h2>
+
+                        <p>
+                            The current HTML interface provides the complete
+                            structure for a production configuration console.
+                            Actual changes will require a backend configuration
+                            service, authentication layer and persistent
+                            database integration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-actions">
+
+                    <a
+                        href="system-health.html"
+                        class="button button-secondary"
+                    >
+                        <i class="fa-solid fa-server"></i>
+                        System Health
+                    </a>
+
+                    <a
+                        href="help.html"
+                        class="button button-primary"
+                    >
+                        <i class="fa-solid fa-circle-question"></i>
+                        Documentation
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 RELATED MODULES
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            RELATED MODULES
+                        </div>
+
+                        <h2 class="card-title">
+                            Continue
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="related-module-grid">
+
+                    <a
+                        href="system-health.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                System Health
+                            </strong>
+
+                            <span>
+                                Monitor services and infrastructure.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="alerts.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Alerts &amp; GRAP
+                            </strong>
+
+                            <span>
+                                Configure and inspect warning conditions.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="validation.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Validation
+                            </strong>
+
+                            <span>
+                                Review model performance.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="help.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Help &amp; Documentation
+                            </strong>
+
+                            <span>
+                                Learn about platform configuration.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FOOTER
+            ====================================================== -->
+            <footer class="footer">
+
+                <div>
+                    © 2026 AirShield NCR
+                </div>
+
+                <div>
+                    Configuration • Preferences • Access Control
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Shared JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

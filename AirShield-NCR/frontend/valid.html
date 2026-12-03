@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Validation | AirShield NCR</title>
+
+    <meta
+        name="description"
+        content="AirShield NCR model validation, forecast accuracy, observed versus predicted pollution and uncertainty analysis."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <a href="index.html" class="brand-link">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+
+                <div class="brand-content">
+                    <strong>AirShield</strong>
+                    <span>NCR Intelligence</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <!-- Command Center -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    COMMAND CENTER
+                </div>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="aqi-forecast.html" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>72H AQI Forecast</span>
+                </a>
+
+                <a href="pollutants.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Pollutants</span>
+                </a>
+
+            </div>
+
+
+            <!-- Atmospheric Intelligence -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    ATMOSPHERIC INTELLIGENCE
+                </div>
+
+                <a href="inversion-pbl.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Inversion &amp; PBL</span>
+                </a>
+
+                <a href="fire-plume.html" class="nav-link">
+                    <i class="fa-solid fa-smog"></i>
+                    <span>Fire &amp; Plume</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>NCR Hotspots</span>
+                </a>
+
+                <a href="source-attribution.html" class="nav-link">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Source Attribution</span>
+                </a>
+
+            </div>
+
+
+            <!-- Decision Support -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    DECISION SUPPORT
+                </div>
+
+                <a href="scenario-simulator.html" class="nav-link">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Scenario Simulator</span>
+                    <span class="nav-badge">LAB</span>
+                </a>
+
+                <a href="alerts.html" class="nav-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts &amp; GRAP</span>
+                    <span class="nav-badge">5</span>
+                </a>
+
+            </div>
+
+
+            <!-- Model & Validation -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    MODEL &amp; VALIDATION
+                </div>
+
+                <a href="validation.html" class="nav-link active">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Validation</span>
+                </a>
+
+                <a href="system-health.html" class="nav-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>System Health</span>
+                </a>
+
+            </div>
+
+
+            <!-- System -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    SYSTEM
+                </div>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help &amp; Documentation</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+
+                <span class="live-dot"></span>
+
+                <div>
+                    <strong>Validation Services Online</strong>
+                    <span>Evaluation pipeline operational</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-context">
+
+                    <span class="page-context-label">
+                        Model &amp; Validation
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <span>
+                        Validation
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <span>Validation Engine Online</span>
+                </div>
+
+                <div class="topbar-metric">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Last Evaluation: 09:55 IST</span>
+                </div>
+
+                <button
+                    class="topbar-icon"
+                    type="button"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AS
+                    </div>
+
+                    <div class="user-details">
+                        <strong>AirShield Admin</strong>
+                        <span>Model Operations</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================================
+             PAGE
+        ========================================================== -->
+        <section class="page">
+
+            <!-- Page Header -->
+            <div class="page-header">
+
+                <div class="page-header-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-check-double"></i>
+                        MODEL PERFORMANCE
+                    </div>
+
+                    <h1>Forecast Validation Center</h1>
+
+                    <p>
+                        Evaluate forecast performance against observations,
+                        identify systematic errors and monitor reliability
+                        across pollutants, locations and forecast horizons.
+                    </p>
+
+                </div>
+
+
+                <div class="page-header-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-filter"></i>
+                        Evaluation Settings
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-play"></i>
+                        Run Validation
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 TOP KPIs
+            ====================================================== -->
+            <div class="kpi-grid">
+
+                <!-- Overall accuracy -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            OVERALL ACCURACY
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        87.4%
+                    </div>
+
+                    <div class="kpi-meta">
+                        Across selected evaluation window
+                    </div>
+
+                </div>
+
+
+                <!-- RMSE -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            PM2.5 RMSE
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        24.8
+                        <small>µg/m³</small>
+                    </div>
+
+                    <div class="kpi-meta">
+                        72-hour forecast
+                    </div>
+
+                </div>
+
+
+                <!-- Bias -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            MODEL BIAS
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        -6.4%
+                    </div>
+
+                    <div class="kpi-meta">
+                        After ML bias correction
+                    </div>
+
+                </div>
+
+
+                <!-- Reliability -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            RELIABILITY
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        HIGH
+                    </div>
+
+                    <div class="kpi-meta">
+                        Current validation cycle
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 VALIDATION SUMMARY
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- Summary -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                VALIDATION SUMMARY
+                            </div>
+
+                            <h2 class="card-title">
+                                Model Performance Overview
+                            </h2>
+
+                        </div>
+
+                        <span class="status-badge">
+                            PASS
+                        </span>
+
+                    </div>
+
+
+                    <div class="validation-summary">
+
+                        <div class="validation-score">
+
+                            <div class="validation-score-ring">
+
+                                <div>
+                                    <strong>87</strong>
+                                    <span>/ 100</span>
+                                </div>
+
+                            </div>
+
+                            <div class="validation-score-text">
+
+                                <strong>
+                                    Strong performance
+                                </strong>
+
+                                <span>
+                                    Current evaluation window
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="validation-metrics">
+
+                            <div class="validation-metric">
+
+                                <span>
+                                    Correlation
+                                </span>
+
+                                <strong>
+                                    0.91
+                                </strong>
+
+                            </div>
+
+
+                            <div class="validation-metric">
+
+                                <span>
+                                    MAE
+                                </span>
+
+                                <strong>
+                                    17.2
+                                </strong>
+
+                            </div>
+
+
+                            <div class="validation-metric">
+
+                                <span>
+                                    RMSE
+                                </span>
+
+                                <strong>
+                                    24.8
+                                </strong>
+
+                            </div>
+
+
+                            <div class="validation-metric">
+
+                                <span>
+                                    R²
+                                </span>
+
+                                <strong>
+                                    0.84
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="scenario-note">
+
+                        <div class="scenario-note-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Evaluation context
+                            </strong>
+
+                            <p>
+                                Metrics shown here represent demonstration
+                                evaluation data. Production values should be
+                                populated from the live observation and model
+                                validation pipeline.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Model versions -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                MODEL COMPARISON
+                            </div>
+
+                            <h2 class="card-title">
+                                Forecast Pipeline Versions
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-code-branch"></i>
+
+                    </div>
+
+
+                    <div class="model-list">
+
+                        <div class="model-item active">
+
+                            <div class="model-icon">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <div class="model-content">
+
+                                <strong>
+                                    Physics + ML Corrected
+                                </strong>
+
+                                <span>
+                                    WRF-Chem / meteorology + bias correction
+                                </span>
+
+                            </div>
+
+                            <div class="model-score">
+                                87.4%
+                            </div>
+
+                        </div>
+
+
+                        <div class="model-item">
+
+                            <div class="model-icon">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+
+                            <div class="model-content">
+
+                                <strong>
+                                    Physics Baseline
+                                </strong>
+
+                                <span>
+                                    Raw atmospheric chemistry forecast
+                                </span>
+
+                            </div>
+
+                            <div class="model-score">
+                                79.8%
+                            </div>
+
+                        </div>
+
+
+                        <div class="model-item">
+
+                            <div class="model-icon">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+
+                            <div class="model-content">
+
+                                <strong>
+                                    ML Baseline
+                                </strong>
+
+                                <span>
+                                    Statistical prediction reference
+                                </span>
+
+                            </div>
+
+                            <div class="model-score">
+                                81.6%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Best current configuration
+                            </strong>
+
+                            <p>
+                                The combined physics and machine-learning
+                                workflow shows the strongest demonstration
+                                performance in this evaluation window.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 OBSERVED VS FORECAST
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            OBSERVATION COMPARISON
+                        </div>
+
+                        <h2 class="card-title">
+                            Observed vs Forecast PM2.5
+                        </h2>
+
+                    </div>
+
+
+                    <div class="page-header-actions">
+
+                        <select class="form-select compact-select">
+                            <option selected>PM2.5</option>
+                            <option>PM10</option>
+                            <option>NOx</option>
+                            <option>O₃</option>
+                            <option>AQI</option>
+                        </select>
+
+                        <select class="form-select compact-select">
+                            <option selected>Delhi</option>
+                            <option>Gurugram</option>
+                            <option>Noida</option>
+                            <option>Ghaziabad</option>
+                            <option>Faridabad</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-container large">
+
+                    <div class="chart-placeholder">
+
+                        <div class="chart-placeholder-icon">
+                            <i class="fa-solid fa-chart-area"></i>
+                        </div>
+
+                        <strong>
+                            Observed vs Forecast Time Series
+                        </strong>
+
+                        <span>
+                            Interactive validation chart will compare
+                            monitoring-station observations against the
+                            72-hour model forecast.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FORECAST HORIZON PERFORMANCE
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            HORIZON ANALYSIS
+                        </div>
+
+                        <h2 class="card-title">
+                            Accuracy by Forecast Horizon
+                        </h2>
+
+                    </div>
+
+                    <span class="status-badge">
+                        72 HOURS
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Horizon</th>
+                                <th>PM2.5 MAE</th>
+                                <th>PM2.5 RMSE</th>
+                                <th>Correlation</th>
+                                <th>Bias</th>
+                                <th>Reliability</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        0–12 Hours
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    10.8
+                                </td>
+
+                                <td>
+                                    15.7
+                                </td>
+
+                                <td>
+                                    0.96
+                                </td>
+
+                                <td class="positive-value">
+                                    +1.8%
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Excellent
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        12–24 Hours
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    14.6
+                                </td>
+
+                                <td>
+                                    20.3
+                                </td>
+
+                                <td>
+                                    0.93
+                                </td>
+
+                                <td class="positive-value">
+                                    -3.1%
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Strong
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        24–48 Hours
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    19.8
+                                </td>
+
+                                <td>
+                                    26.1
+                                </td>
+
+                                <td>
+                                    0.89
+                                </td>
+
+                                <td>
+                                    -6.8%
+                                </td>
+
+                                <td>
+                                    <span class="status-info">
+                                        Good
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        48–72 Hours
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    28.7
+                                </td>
+
+                                <td>
+                                    37.5
+                                </td>
+
+                                <td>
+                                    0.82
+                                </td>
+
+                                <td>
+                                    -11.4%
+                                </td>
+
+                                <td>
+                                    <span class="status-warning">
+                                        Moderate
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 POLLUTANT PERFORMANCE
+            ====================================================== -->
+            <div class="three-column-grid">
+
+                <!-- PM2.5 -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                PM2.5
+                            </div>
+
+                            <h3 class="card-title">
+                                Forecast Skill
+                            </h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-cloud"></i>
+
+                    </div>
+
+
+                    <div class="metric-large">
+                        0.91
+                    </div>
+
+                    <span class="metric-caption">
+                        Correlation
+                    </span>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-bar"
+                            style="width:91%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="metric-footer">
+                        Strong agreement
+                    </div>
+
+                </div>
+
+
+                <!-- PM10 -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                PM10
+                            </div>
+
+                            <h3 class="card-title">
+                                Forecast Skill
+                            </h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-smog"></i>
+
+                    </div>
+
+
+                    <div class="metric-large">
+                        0.87
+                    </div>
+
+                    <span class="metric-caption">
+                        Correlation
+                    </span>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-bar"
+                            style="width:87%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="metric-footer">
+                        Strong agreement
+                    </div>
+
+                </div>
+
+
+                <!-- Ozone -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                O₃
+                            </div>
+
+                            <h3 class="card-title">
+                                Forecast Skill
+                            </h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-sun"></i>
+
+                    </div>
+
+
+                    <div class="metric-large">
+                        0.79
+                    </div>
+
+                    <span class="metric-caption">
+                        Correlation
+                    </span>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-bar"
+                            style="width:79%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="metric-footer">
+                        Moderate agreement
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SPATIAL VALIDATION
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- Station ranking -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                STATION PERFORMANCE
+                            </div>
+
+                            <h2 class="card-title">
+                                Validation by Location
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+
+                    <div class="ranked-list">
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                01
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    RK Puram
+                                </strong>
+
+                                <span>
+                                    Correlation <b>0.94</b>
+                                </span>
+
+                            </div>
+
+                            <span class="status-online">
+                                92%
+                            </span>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                02
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Anand Vihar
+                                </strong>
+
+                                <span>
+                                    Correlation <b>0.91</b>
+                                </span>
+
+                            </div>
+
+                            <span class="status-online">
+                                89%
+                            </span>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                03
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    ITO
+                                </strong>
+
+                                <span>
+                                    Correlation <b>0.89</b>
+                                </span>
+
+                            </div>
+
+                            <span class="status-info">
+                                87%
+                            </span>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                04
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Noida Sector 62
+                                </strong>
+
+                                <span>
+                                    Correlation <b>0.86</b>
+                                </span>
+
+                            </div>
+
+                            <span class="status-info">
+                                84%
+                            </span>
+
+                        </div>
+
+
+                        <div class="ranked-item">
+
+                            <div class="ranked-number">
+                                05
+                            </div>
+
+                            <div class="ranked-content">
+
+                                <strong>
+                                    Gurugram
+                                </strong>
+
+                                <span>
+                                    Correlation <b>0.82</b>
+                                </span>
+
+                            </div>
+
+                            <span class="status-warning">
+                                78%
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Error pattern -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                ERROR DIAGNOSTICS
+                            </div>
+
+                            <h2 class="card-title">
+                                Where Does the Model Struggle?
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-temperature-arrow-down"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Winter stagnation
+                            </strong>
+
+                            <p>
+                                Larger errors can emerge during shallow
+                                boundary-layer and strong inversion events.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Episodic fire transport
+                            </strong>
+
+                            <p>
+                                Sudden upwind biomass-burning emissions can
+                                increase forecast uncertainty when plume
+                                arrival timing changes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Rapid weather transitions
+                            </strong>
+
+                            <p>
+                                Abrupt changes in wind, precipitation or
+                                mixing can create short-lived forecast errors.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 ERROR DISTRIBUTION
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            ERROR DISTRIBUTION
+                        </div>
+
+                        <h2 class="card-title">
+                            Forecast Error Diagnostics
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        Export Metrics
+                    </button>
+
+                </div>
+
+
+                <div class="chart-container">
+
+                    <div class="chart-placeholder">
+
+                        <div class="chart-placeholder-icon">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+
+                        <strong>
+                            Error Distribution &amp; Bias Plot
+                        </strong>
+
+                        <span>
+                            Production view will display residual
+                            distribution, systematic bias and confidence
+                            intervals.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 UNCERTAINTY
+            ====================================================== -->
+            <div class="card recommendation-card">
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            UNCERTAINTY &amp; TRUST
+                        </div>
+
+                        <h2>
+                            Forecast confidence should be evaluated
+                            alongside accuracy metrics.
+                        </h2>
+
+                        <p>
+                            AirShield NCR is designed to expose uncertainty
+                            rather than hide it. A forecast with lower
+                            confidence may still be useful for planning, but
+                            high-impact decisions should consider observation
+                            agreement, forecast horizon and atmospheric
+                            conditions together.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-actions">
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="button button-secondary"
+                    >
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        View Forecast
+                    </a>
+
+                    <a
+                        href="system-health.html"
+                        class="button button-primary"
+                    >
+                        <i class="fa-solid fa-server"></i>
+                        System Health
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 RELATED MODULES
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            RELATED MODULES
+                        </div>
+
+                        <h2 class="card-title">
+                            Continue Analysis
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="related-module-grid">
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                72H AQI Forecast
+                            </strong>
+
+                            <span>
+                                Inspect the forecast being validated.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="source-attribution.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Source Attribution
+                            </strong>
+
+                            <span>
+                                Compare predicted pollution sources.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="alerts.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Alerts &amp; GRAP
+                            </strong>
+
+                            <span>
+                                Review decision-support alerts.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="system-health.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                System Health
+                            </strong>
+
+                            <span>
+                                Monitor pipeline and model services.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FOOTER
+            ====================================================== -->
+            <footer class="footer">
+
+                <div>
+                    © 2026 AirShield NCR
+                </div>
+
+                <div>
+                    Model Validation • Accuracy • Uncertainty
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Shared JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

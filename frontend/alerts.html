@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alerts & GRAP | AirShield NCR</title>
+
+    <meta
+        name="description"
+        content="AirShield NCR alerts, GRAP action levels, forecast-based risk detection and operational decision support."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <a href="index.html" class="brand-link">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+
+                <div class="brand-content">
+                    <strong>AirShield</strong>
+                    <span>NCR Intelligence</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <!-- Command Center -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    COMMAND CENTER
+                </div>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="aqi-forecast.html" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>72H AQI Forecast</span>
+                </a>
+
+                <a href="pollutants.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Pollutants</span>
+                </a>
+
+            </div>
+
+
+            <!-- Atmospheric Intelligence -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    ATMOSPHERIC INTELLIGENCE
+                </div>
+
+                <a href="inversion-pbl.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Inversion &amp; PBL</span>
+                </a>
+
+                <a href="fire-plume.html" class="nav-link">
+                    <i class="fa-solid fa-smog"></i>
+                    <span>Fire &amp; Plume</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>NCR Hotspots</span>
+                </a>
+
+                <a href="source-attribution.html" class="nav-link">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Source Attribution</span>
+                </a>
+
+            </div>
+
+
+            <!-- Decision Support -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    DECISION SUPPORT
+                </div>
+
+                <a href="scenario-simulator.html" class="nav-link">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Scenario Simulator</span>
+                    <span class="nav-badge">LAB</span>
+                </a>
+
+                <a href="alerts.html" class="nav-link active">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts &amp; GRAP</span>
+                    <span class="nav-badge">5</span>
+                </a>
+
+            </div>
+
+
+            <!-- Model & Validation -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    MODEL &amp; VALIDATION
+                </div>
+
+                <a href="validation.html" class="nav-link">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Validation</span>
+                </a>
+
+                <a href="system-health.html" class="nav-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>System Health</span>
+                </a>
+
+            </div>
+
+
+            <!-- System -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    SYSTEM
+                </div>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help &amp; Documentation</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+
+                <span class="live-dot"></span>
+
+                <div>
+                    <strong>System Online</strong>
+                    <span>Alert engine operational</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-context">
+
+                    <span class="page-context-label">
+                        Decision Support
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <span>
+                        Alerts &amp; GRAP
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <span>Alert Engine Online</span>
+                </div>
+
+                <div class="topbar-metric">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Updated: 10:05 IST</span>
+                </div>
+
+                <button
+                    class="topbar-icon"
+                    type="button"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AS
+                    </div>
+
+                    <div class="user-details">
+                        <strong>AirShield Admin</strong>
+                        <span>Operations Console</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================================
+             PAGE
+        ========================================================== -->
+        <section class="page">
+
+            <!-- Page Header -->
+            <div class="page-header">
+
+                <div class="page-header-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-bell"></i>
+                        EARLY WARNING &amp; RESPONSE
+                    </div>
+
+                    <h1>Alerts &amp; GRAP Decision Center</h1>
+
+                    <p>
+                        Monitor forecast-driven pollution risks, detect
+                        escalation conditions and translate model signals
+                        into actionable response recommendations.
+                    </p>
+
+                </div>
+
+
+                <div class="page-header-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-filter"></i>
+                        Filter Alerts
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Create Rule
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 TOP KPIs
+            ====================================================== -->
+            <div class="kpi-grid">
+
+                <!-- Active alerts -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            ACTIVE ALERTS
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        05
+                    </div>
+
+                    <div class="kpi-meta">
+                        2 high-priority events
+                    </div>
+
+                </div>
+
+
+                <!-- Risk -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            72H RISK LEVEL
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        HIGH
+                    </div>
+
+                    <div class="kpi-meta">
+                        Pollution escalation likely
+                    </div>
+
+                </div>
+
+
+                <!-- Forecast peak -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            FORECAST PEAK
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        356
+                    </div>
+
+                    <div class="kpi-meta">
+                        Expected AQI peak
+                    </div>
+
+                </div>
+
+
+                <!-- Confidence -->
+                <div class="kpi-card">
+
+                    <div class="kpi-header">
+
+                        <span class="card-label">
+                            CONFIDENCE
+                        </span>
+
+                        <div class="topbar-icon">
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-value">
+                        84%
+                    </div>
+
+                    <div class="kpi-meta">
+                        Forecast agreement
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 CURRENT ALERT
+            ====================================================== -->
+            <div class="card alert-hero-card">
+
+                <div class="alert-hero-content">
+
+                    <div class="alert-severity-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            HIGH PRIORITY ALERT
+                        </div>
+
+                        <h2>
+                            Severe pollution escalation expected
+                            over central and eastern NCR.
+                        </h2>
+
+                        <p>
+                            The forecast engine detects a combination of
+                            elevated PM2.5, reduced boundary-layer mixing
+                            and persistent regional transport during the
+                            next 24–36 hours.
+                        </p>
+
+                        <div class="alert-meta-row">
+
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                Detected 09:42 IST
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Delhi NCR
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-chart-line"></i>
+                                Confidence 86%
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="alert-hero-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Review Forecast
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Open Response
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 GRAP STATUS + RISK TIMELINE
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- GRAP -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                RESPONSE FRAMEWORK
+                            </div>
+
+                            <h2 class="card-title">
+                                GRAP Risk Assessment
+                            </h2>
+
+                        </div>
+
+                        <span class="status-badge">
+                            Forecast Based
+                        </span>
+
+                    </div>
+
+
+                    <div class="grap-status">
+
+                        <div class="grap-level active">
+
+                            <div class="grap-level-number">
+                                I
+                            </div>
+
+                            <div class="grap-level-content">
+
+                                <strong>
+                                    Stage I
+                                </strong>
+
+                                <span>
+                                    Poor conditions
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+
+                        <div class="grap-level active">
+
+                            <div class="grap-level-number">
+                                II
+                            </div>
+
+                            <div class="grap-level-content">
+
+                                <strong>
+                                    Stage II
+                                </strong>
+
+                                <span>
+                                    Very Poor conditions
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+
+                        <div class="grap-level warning">
+
+                            <div class="grap-level-number">
+                                III
+                            </div>
+
+                            <div class="grap-level-content">
+
+                                <strong>
+                                    Stage III
+                                </strong>
+
+                                <span>
+                                    Severe conditions
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+
+                        <div class="grap-level">
+
+                            <div class="grap-level-number">
+                                IV
+                            </div>
+
+                            <div class="grap-level-content">
+
+                                <strong>
+                                    Stage IV
+                                </strong>
+
+                                <span>
+                                    Severe+ conditions
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-lock"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="scenario-note">
+
+                        <div class="scenario-note-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Escalation signal
+                            </strong>
+
+                            <p>
+                                Forecast conditions indicate elevated
+                                probability of crossing a higher response
+                                threshold. This display is for decision
+                                support and should be cross-checked against
+                                official operational criteria.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Risk Timeline -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                FORECAST RISK
+                            </div>
+
+                            <h2 class="card-title">
+                                Escalation Timeline
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-timeline"></i>
+
+                    </div>
+
+
+                    <div class="timeline">
+
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-marker">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <span>
+                                    10 Sep • 09:00
+                                </span>
+
+                                <strong>
+                                    Elevated
+                                </strong>
+
+                                <p>
+                                    AQI approaching very poor range.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-item active">
+
+                            <div class="timeline-marker">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <span>
+                                    10 Sep • 18:00
+                                </span>
+
+                                <strong>
+                                    Very Poor
+                                </strong>
+
+                                <p>
+                                    PM2.5 accumulation expected.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-item warning">
+
+                            <div class="timeline-marker">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <span>
+                                    11 Sep • 08:00
+                                </span>
+
+                                <strong>
+                                    Severe Risk
+                                </strong>
+
+                                <p>
+                                    Shallow PBL and transport may intensify
+                                    pollution.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-marker">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <span>
+                                    11 Sep • 20:00
+                                </span>
+
+                                <strong>
+                                    Possible Improvement
+                                </strong>
+
+                                <p>
+                                    Better ventilation may reduce pollutant
+                                    accumulation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 ALERT TABLE
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            ALERT STREAM
+                        </div>
+
+                        <h2 class="card-title">
+                            Active Forecast Alerts
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Alert</th>
+                                <th>Region</th>
+                                <th>Trigger</th>
+                                <th>Forecast</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        PM2.5 Escalation
+                                    </strong>
+
+                                    <div class="table-subtext">
+                                        Rapid concentration increase
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    Central Delhi
+                                </td>
+
+                                <td>
+                                    PM2.5 &gt; 180 µg/m³
+                                </td>
+
+                                <td>
+                                    4 hrs
+                                </td>
+
+                                <td>
+                                    91%
+                                </td>
+
+                                <td>
+                                    <span class="status-critical">
+                                        Critical
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        Low PBL Event
+                                    </strong>
+
+                                    <div class="table-subtext">
+                                        Atmospheric stagnation
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    East NCR
+                                </td>
+
+                                <td>
+                                    PBL &lt; 400 m
+                                </td>
+
+                                <td>
+                                    9 hrs
+                                </td>
+
+                                <td>
+                                    86%
+                                </td>
+
+                                <td>
+                                    <span class="status-warning">
+                                        Warning
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        Fire Transport
+                                    </strong>
+
+                                    <div class="table-subtext">
+                                        Upwind smoke movement
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    Northwest NCR
+                                </td>
+
+                                <td>
+                                    Plume arrival signal
+                                </td>
+
+                                <td>
+                                    18 hrs
+                                </td>
+
+                                <td>
+                                    81%
+                                </td>
+
+                                <td>
+                                    <span class="status-warning">
+                                        Warning
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        AQI Threshold
+                                    </strong>
+
+                                    <div class="table-subtext">
+                                        Forecast category change
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    South Delhi
+                                </td>
+
+                                <td>
+                                    AQI &gt; 300
+                                </td>
+
+                                <td>
+                                    15 hrs
+                                </td>
+
+                                <td>
+                                    79%
+                                </td>
+
+                                <td>
+                                    <span class="status-info">
+                                        Watch
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        Regional Transport
+                                    </strong>
+
+                                    <div class="table-subtext">
+                                        Persistent external contribution
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    Entire NCR
+                                </td>
+
+                                <td>
+                                    Regional contribution &gt; 35%
+                                </td>
+
+                                <td>
+                                    24 hrs
+                                </td>
+
+                                <td>
+                                    77%
+                                </td>
+
+                                <td>
+                                    <span class="status-info">
+                                        Watch
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 ALERT MAP + RESPONSE ACTIONS
+            ====================================================== -->
+            <div class="two-column-grid">
+
+                <!-- Map -->
+                <div class="card map-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                ALERT GEOGRAPHY
+                            </div>
+
+                            <h2 class="card-title">
+                                Spatial Risk Overview
+                            </h2>
+
+                        </div>
+
+                        <span class="status-badge">
+                            NCR
+                        </span>
+
+                    </div>
+
+
+                    <div class="map-container">
+
+                        <div class="map-placeholder">
+
+                            <div class="map-grid"></div>
+
+                            <div class="map-risk-zone zone-one">
+                                <span>High Risk</span>
+                            </div>
+
+                            <div class="map-risk-zone zone-two">
+                                <span>Moderate Risk</span>
+                            </div>
+
+                            <div class="map-risk-zone zone-three">
+                                <span>Elevated</span>
+                            </div>
+
+                            <div class="map-placeholder-content">
+
+                                <i class="fa-solid fa-map-location-dot"></i>
+
+                                <strong>
+                                    Alert Risk Map
+                                </strong>
+
+                                <span>
+                                    Interactive NCR alert layers will
+                                    appear here.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Recommended Actions -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                RESPONSE RECOMMENDATIONS
+                            </div>
+
+                            <h2 class="card-title">
+                                Suggested Actions
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="action-list">
+
+                        <div class="action-item priority">
+
+                            <div class="action-icon">
+                                <i class="fa-solid fa-car"></i>
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Strengthen traffic control
+                                </strong>
+
+                                <span>
+                                    High expected leverage during
+                                    stagnation period.
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </div>
+
+
+                        <div class="action-item">
+
+                            <div class="action-icon">
+                                <i class="fa-solid fa-person-digging"></i>
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Tighten dust-control compliance
+                                </strong>
+
+                                <span>
+                                    Construction and road dust remain
+                                    locally significant.
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </div>
+
+
+                        <div class="action-item">
+
+                            <div class="action-icon">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Monitor upwind fire activity
+                                </strong>
+
+                                <span>
+                                    Potential smoke transport into NCR
+                                    during the forecast window.
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </div>
+
+
+                        <div class="action-item">
+
+                            <div class="action-icon">
+                                <i class="fa-solid fa-industry"></i>
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Review industrial sources
+                                </strong>
+
+                                <span>
+                                    Targeted curtailment may reduce
+                                    accumulation in hotspots.
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 NOTIFICATION RULES
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            AUTOMATION RULES
+                        </div>
+
+                        <h2 class="card-title">
+                            Alert Configuration
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add Rule
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Rule</th>
+                                <th>Condition</th>
+                                <th>Region</th>
+                                <th>Notify</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Severe AQI Watch
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Forecast AQI &gt; 300
+                                </td>
+
+                                <td>
+                                    NCR
+                                </td>
+
+                                <td>
+                                    Operations
+                                </td>
+
+                                <td>
+                                    High
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Enabled
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        PBL Stagnation
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    PBL &lt; 500 m for 6h
+                                </td>
+
+                                <td>
+                                    Delhi
+                                </td>
+
+                                <td>
+                                    Atmospheric Team
+                                </td>
+
+                                <td>
+                                    High
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Enabled
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Fire Plume Arrival
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Arrival probability &gt; 70%
+                                </td>
+
+                                <td>
+                                    NCR
+                                </td>
+
+                                <td>
+                                    Forecast Team
+                                </td>
+
+                                <td>
+                                    Medium
+                                </td>
+
+                                <td>
+                                    <span class="status-online">
+                                        Enabled
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Model Confidence Drop
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Confidence &lt; 60%
+                                </td>
+
+                                <td>
+                                    All Regions
+                                </td>
+
+                                <td>
+                                    Data Team
+                                </td>
+
+                                <td>
+                                    Medium
+                                </td>
+
+                                <td>
+                                    <span class="status-info">
+                                        Paused
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 OPERATIONAL NOTE
+            ====================================================== -->
+            <div class="card recommendation-card">
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            OPERATIONAL NOTE
+                        </div>
+
+                        <h2>
+                            Alerts are forecast-driven decision support,
+                            not automatic enforcement orders.
+                        </h2>
+
+                        <p>
+                            AirShield NCR combines forecast pollution,
+                            atmospheric conditions, source attribution and
+                            uncertainty signals to identify potential
+                            escalation windows. Operational authorities
+                            should validate model outputs against official
+                            observations, policies and applicable response
+                            criteria.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-actions">
+
+                    <a
+                        href="validation.html"
+                        class="button button-secondary"
+                    >
+                        <i class="fa-solid fa-check-double"></i>
+                        Check Validation
+                    </a>
+
+                    <a
+                        href="scenario-simulator.html"
+                        class="button button-primary"
+                    >
+                        <i class="fa-solid fa-sliders"></i>
+                        Test Response Scenario
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 RELATED MODULES
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            RELATED MODULES
+                        </div>
+
+                        <h2 class="card-title">
+                            Continue Analysis
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="related-module-grid">
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                72H AQI Forecast
+                            </strong>
+
+                            <span>
+                                Review the forecast behind active alerts.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="inversion-pbl.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Inversion &amp; PBL
+                            </strong>
+
+                            <span>
+                                Inspect atmospheric stagnation drivers.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="fire-plume.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-smog"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Fire &amp; Plume
+                            </strong>
+
+                            <span>
+                                Track potential regional smoke transport.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="scenario-simulator.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Scenario Simulator
+                            </strong>
+
+                            <span>
+                                Test intervention combinations and impacts.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FOOTER
+            ====================================================== -->
+            <footer class="footer">
+
+                <div>
+                    © 2026 AirShield NCR
+                </div>
+
+                <div>
+                    Early Warning • Alerts • Decision Support
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Shared JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

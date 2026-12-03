@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help & Documentation | AirShield NCR</title>
+
+    <meta
+        name="description"
+        content="AirShield NCR help center, platform documentation, model overview, forecast interpretation and operational guidance."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <a href="index.html" class="brand-link">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+
+                <div class="brand-content">
+                    <strong>AirShield</strong>
+                    <span>NCR Intelligence</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <!-- Command Center -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    COMMAND CENTER
+                </div>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="aqi-forecast.html" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>72H AQI Forecast</span>
+                </a>
+
+                <a href="pollutants.html" class="nav-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Pollutants</span>
+                </a>
+
+            </div>
+
+
+            <!-- Atmospheric Intelligence -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    ATMOSPHERIC INTELLIGENCE
+                </div>
+
+                <a href="inversion-pbl.html" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Inversion &amp; PBL</span>
+                </a>
+
+                <a href="fire-plume.html" class="nav-link">
+                    <i class="fa-solid fa-smog"></i>
+                    <span>Fire &amp; Plume</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>NCR Hotspots</span>
+                </a>
+
+                <a href="source-attribution.html" class="nav-link">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Source Attribution</span>
+                </a>
+
+            </div>
+
+
+            <!-- Decision Support -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    DECISION SUPPORT
+                </div>
+
+                <a href="scenario-simulator.html" class="nav-link">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Scenario Simulator</span>
+                    <span class="nav-badge">LAB</span>
+                </a>
+
+                <a href="alerts.html" class="nav-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts &amp; GRAP</span>
+                    <span class="nav-badge">5</span>
+                </a>
+
+            </div>
+
+
+            <!-- Model & Validation -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    MODEL &amp; VALIDATION
+                </div>
+
+                <a href="validation.html" class="nav-link">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Validation</span>
+                </a>
+
+                <a href="system-health.html" class="nav-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>System Health</span>
+                </a>
+
+            </div>
+
+
+            <!-- System -->
+            <div class="nav-group">
+
+                <div class="nav-group-title">
+                    SYSTEM
+                </div>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link active">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help &amp; Documentation</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+
+                <span class="live-dot"></span>
+
+                <div>
+                    <strong>Documentation Ready</strong>
+                    <span>Knowledge center online</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-context">
+
+                    <span class="page-context-label">
+                        System
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <span>
+                        Help &amp; Documentation
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    <span>Knowledge Center Online</span>
+                </div>
+
+                <div class="topbar-metric">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Documentation v1.0</span>
+                </div>
+
+                <button
+                    class="topbar-icon"
+                    type="button"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        AS
+                    </div>
+
+                    <div class="user-details">
+                        <strong>AirShield Admin</strong>
+                        <span>Knowledge Console</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================================
+             PAGE
+        ========================================================== -->
+        <section class="page">
+
+            <!-- Page Header -->
+            <div class="page-header">
+
+                <div class="page-header-content">
+
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-circle-question"></i>
+                        KNOWLEDGE CENTER
+                    </div>
+
+                    <h1>Help &amp; Documentation</h1>
+
+                    <p>
+                        Learn how AirShield NCR works, understand the
+                        dashboard modules, interpret forecast outputs and
+                        use the platform for air-quality decision support.
+                    </p>
+
+                </div>
+
+
+                <div class="page-header-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-book"></i>
+                        User Guide
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-code"></i>
+                        API Documentation
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SEARCH
+            ====================================================== -->
+            <div class="card help-search-card">
+
+                <div class="help-search">
+
+                    <div class="help-search-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <input
+                        type="search"
+                        class="help-search-input"
+                        placeholder="Search documentation, modules, metrics or workflows..."
+                        aria-label="Search documentation"
+                    >
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 QUICK ACCESS
+            ====================================================== -->
+            <div class="three-column-grid">
+
+                <a
+                    href="#getting-started"
+                    class="card help-card"
+                >
+
+                    <div class="help-card-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            START HERE
+                        </div>
+
+                        <h3 class="card-title">
+                            Getting Started
+                        </h3>
+
+                        <p class="card-description">
+                            Learn the core workflow and navigate the
+                            AirShield NCR command center.
+                        </p>
+
+                    </div>
+
+                    <span class="help-card-link">
+                        Open Guide
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#forecast"
+                    class="card help-card"
+                >
+
+                    <div class="help-card-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            FORECASTS
+                        </div>
+
+                        <h3 class="card-title">
+                            Forecast Interpretation
+                        </h3>
+
+                        <p class="card-description">
+                            Understand AQI, pollutant forecasts,
+                            uncertainty and forecast horizons.
+                        </p>
+
+                    </div>
+
+                    <span class="help-card-link">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#decision-support"
+                    class="card help-card"
+                >
+
+                    <div class="help-card-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            DECISION SUPPORT
+                        </div>
+
+                        <h3 class="card-title">
+                            Action Workflows
+                        </h3>
+
+                        <p class="card-description">
+                            Learn how scenarios, alerts and source-aware
+                            recommendations work together.
+                        </p>
+
+                    </div>
+
+                    <span class="help-card-link">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 GETTING STARTED
+            ====================================================== -->
+            <div class="card" id="getting-started">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            GETTING STARTED
+                        </div>
+
+                        <h2 class="card-title">
+                            AirShield NCR Workflow
+                        </h2>
+
+                    </div>
+
+                    <span class="status-badge">
+                        6 STEPS
+                    </span>
+
+                </div>
+
+
+                <div class="workflow-grid">
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            01
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <strong>
+                            Check Overview
+                        </strong>
+
+                        <span>
+                            Start with current AQI, forecast risk and
+                            system status.
+                        </span>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            02
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <strong>
+                            Inspect Forecast
+                        </strong>
+
+                        <span>
+                            Review the 72-hour AQI and pollutant trajectory.
+                        </span>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            03
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <strong>
+                            Understand Atmosphere
+                        </strong>
+
+                        <span>
+                            Examine inversion and PBL conditions.
+                        </span>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            04
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+
+                        <strong>
+                            Identify Sources
+                        </strong>
+
+                        <span>
+                            Use source attribution and hotspot intelligence.
+                        </span>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            05
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <strong>
+                            Test Actions
+                        </strong>
+
+                        <span>
+                            Compare pollution-control interventions in the
+                            scenario simulator.
+                        </span>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-number">
+                            06
+                        </div>
+
+                        <div class="workflow-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <strong>
+                            Respond
+                        </strong>
+
+                        <span>
+                            Review alerts and recommended response actions.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 MODULE DOCUMENTATION
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            PLATFORM MODULES
+                        </div>
+
+                        <h2 class="card-title">
+                            What Each Module Does
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="documentation-list">
+
+                    <!-- Overview -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Overview
+                            </strong>
+
+                            <span>
+                                Command-center view of current air quality,
+                                forecast risk, major drivers and platform status.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="index.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- AQI -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                72H AQI Forecast
+                            </strong>
+
+                            <span>
+                                Provides forecast AQI conditions and the
+                                expected pollution trajectory across the NCR.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="aqi-forecast.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Pollutants -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Pollutants
+                            </strong>
+
+                            <span>
+                                Examines PM2.5, PM10, O₃, NOx and related
+                                pollutant behavior.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="pollutants.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Inversion -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Inversion &amp; PBL
+                            </strong>
+
+                            <span>
+                                Shows atmospheric stability, inversion
+                                severity and boundary-layer behavior.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="inversion-pbl.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Fire -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Fire &amp; Plume
+                            </strong>
+
+                            <span>
+                                Helps identify fire activity and potential
+                                smoke transport into the NCR.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="fire-plume.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Hotspots -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                NCR Hotspots
+                            </strong>
+
+                            <span>
+                                Displays spatial pollution concentration
+                                patterns and priority areas.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="hotspots.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Attribution -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Source Attribution
+                            </strong>
+
+                            <span>
+                                Separates local, regional, secondary and
+                                fire-related pollution contributions.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="source-attribution.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Scenario -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Scenario Simulator
+                            </strong>
+
+                            <span>
+                                Tests hypothetical emission-control actions
+                                and estimates their potential impact.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="scenario-simulator.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Alerts -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Alerts &amp; GRAP
+                            </strong>
+
+                            <span>
+                                Presents forecast-driven risk signals and
+                                response recommendations.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="alerts.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Validation -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                Validation
+                            </strong>
+
+                            <span>
+                                Compares forecasts with observations and
+                                reports accuracy and uncertainty metrics.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="validation.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Health -->
+                    <div class="documentation-item">
+
+                        <div class="documentation-icon">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+
+                        <div class="documentation-content">
+
+                            <strong>
+                                System Health
+                            </strong>
+
+                            <span>
+                                Monitors platform services, data pipelines
+                                and model infrastructure.
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="system-health.html"
+                            class="documentation-link"
+                        >
+                            Open
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FORECAST INTERPRETATION
+            ====================================================== -->
+            <div class="two-column-grid" id="forecast">
+
+                <!-- Forecast -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                FORECAST INTERPRETATION
+                            </div>
+
+                            <h2 class="card-title">
+                                Reading Forecast Outputs
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-chart-area"></i>
+
+                    </div>
+
+
+                    <div class="faq-list">
+
+                        <div class="faq-item">
+
+                            <strong>
+                                What does the 72-hour forecast represent?
+                            </strong>
+
+                            <p>
+                                It represents the expected evolution of
+                                air-quality conditions over the selected
+                                forecast window.
+                            </p>
+
+                        </div>
+
+
+                        <div class="faq-item">
+
+                            <strong>
+                                What is forecast confidence?
+                            </strong>
+
+                            <p>
+                                Confidence communicates how reliable the
+                                current prediction is based on model,
+                                observation and environmental uncertainty.
+                            </p>
+
+                        </div>
+
+
+                        <div class="faq-item">
+
+                            <strong>
+                                Why can forecasts change?
+                            </strong>
+
+                            <p>
+                                Forecasts can change when new observations,
+                                meteorological conditions, emission signals
+                                or atmospheric transport information becomes
+                                available.
+                            </p>
+
+                        </div>
+
+
+                        <div class="faq-item">
+
+                            <strong>
+                                Why look at PBL and inversion?
+                            </strong>
+
+                            <p>
+                                Atmospheric mixing influences how quickly
+                                pollutants disperse or accumulate near the
+                                surface.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Uncertainty -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-label">
+                                UNCERTAINTY
+                            </div>
+
+                            <h2 class="card-title">
+                                Confidence Indicators
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="confidence-scale">
+
+                        <div class="confidence-level high">
+
+                            <div class="confidence-dot"></div>
+
+                            <div>
+                                <strong>High</strong>
+                                <span>Strong supporting signals</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="confidence-level medium">
+
+                            <div class="confidence-dot"></div>
+
+                            <div>
+                                <strong>Moderate</strong>
+                                <span>Some uncertainty remains</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="confidence-level low">
+
+                            <div class="confidence-dot"></div>
+
+                            <div>
+                                <strong>Low</strong>
+                                <span>Use additional observation support</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="scenario-note">
+
+                        <div class="scenario-note-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Important
+                            </strong>
+
+                            <p>
+                                Confidence is not the same as certainty.
+                                Decision-makers should consider observations,
+                                forecast horizon and uncertainty together.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 DECISION SUPPORT
+            ====================================================== -->
+            <div class="card" id="decision-support">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            DECISION SUPPORT
+                        </div>
+
+                        <h2 class="card-title">
+                            Recommended Analysis Sequence
+                        </h2>
+
+                    </div>
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div class="decision-flow">
+
+                    <div class="decision-step">
+
+                        <div class="decision-step-number">
+                            01
+                        </div>
+
+                        <div class="decision-step-content">
+
+                            <strong>
+                                Detect
+                            </strong>
+
+                            <span>
+                                Identify current or forecast pollution risk.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="decision-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+
+                    <div class="decision-step">
+
+                        <div class="decision-step-number">
+                            02
+                        </div>
+
+                        <div class="decision-step-content">
+
+                            <strong>
+                                Diagnose
+                            </strong>
+
+                            <span>
+                                Examine pollutants, PBL, inversion and transport.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="decision-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+
+                    <div class="decision-step">
+
+                        <div class="decision-step-number">
+                            03
+                        </div>
+
+                        <div class="decision-step-content">
+
+                            <strong>
+                                Attribute
+                            </strong>
+
+                            <span>
+                                Identify dominant pollution sources.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="decision-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+
+                    <div class="decision-step">
+
+                        <div class="decision-step-number">
+                            04
+                        </div>
+
+                        <div class="decision-step-content">
+
+                            <strong>
+                                Simulate
+                            </strong>
+
+                            <span>
+                                Test candidate interventions.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="decision-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+
+                    <div class="decision-step">
+
+                        <div class="decision-step-number">
+                            05
+                        </div>
+
+                        <div class="decision-step-content">
+
+                            <strong>
+                                Respond
+                            </strong>
+
+                            <span>
+                                Review alerts and operational recommendations.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FAQ
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            FREQUENTLY ASKED QUESTIONS
+                        </div>
+
+                        <h2 class="card-title">
+                            Common Questions
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="two-column-grid faq-grid">
+
+                    <div class="faq-item">
+
+                        <strong>
+                            What is AirShield NCR?
+                        </strong>
+
+                        <p>
+                            AirShield NCR is a decision-support platform
+                            designed around coupled weather and air-quality
+                            intelligence for Delhi NCR.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <strong>
+                            Is the dashboard only an AQI display?
+                        </strong>
+
+                        <p>
+                            No. The platform combines forecasts, atmospheric
+                            dynamics, source attribution, fire-plume analysis,
+                            scenario testing and alerts.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <strong>
+                            What is the Scenario Simulator?
+                        </strong>
+
+                        <p>
+                            It provides a structured way to compare assumed
+                            interventions and their estimated air-quality
+                            effect.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <strong>
+                            Why does source attribution matter?
+                        </strong>
+
+                        <p>
+                            Different pollution sources require different
+                            interventions, so understanding source contribution
+                            can support more targeted action.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <strong>
+                            Can an alert automatically enforce a response?
+                        </strong>
+
+                        <p>
+                            No. Alerts are intended as decision-support
+                            signals. Operational authorities remain responsible
+                            for validating and implementing applicable actions.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <strong>
+                            What happens when data is unavailable?
+                        </strong>
+
+                        <p>
+                            A production implementation should surface data
+                            freshness, missing inputs and confidence changes
+                            rather than silently presenting stale information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SUPPORT
+            ====================================================== -->
+            <div class="card support-card">
+
+                <div class="support-content">
+
+                    <div class="support-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            NEED MORE HELP?
+                        </div>
+
+                        <h2>
+                            Explore technical documentation and system APIs.
+                        </h2>
+
+                        <p>
+                            Use the system documentation to understand the
+                            dashboard architecture, model workflow, data
+                            interfaces and operational modules.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="support-actions">
+
+                    <button
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-file-lines"></i>
+                        Technical Guide
+                    </button>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-code"></i>
+                        API Reference
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 PLATFORM NOTICE
+            ====================================================== -->
+            <div class="card recommendation-card">
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="card-label">
+                            DOCUMENTATION NOTICE
+                        </div>
+
+                        <h2>
+                            This interface is prepared for the AirShield NCR
+                            decision-support platform.
+                        </h2>
+
+                        <p>
+                            Values, charts and service states currently shown
+                            throughout the HTML interface are demonstration
+                            content. Production deployment should connect these
+                            views to live data, forecasting services, APIs,
+                            authentication and monitoring infrastructure.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-actions">
+
+                    <a
+                        href="system-health.html"
+                        class="button button-secondary"
+                    >
+                        <i class="fa-solid fa-server"></i>
+                        System Health
+                    </a>
+
+                    <a
+                        href="settings.html"
+                        class="button button-primary"
+                    >
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 RELATED MODULES
+            ====================================================== -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-label">
+                            QUICK NAVIGATION
+                        </div>
+
+                        <h2 class="card-title">
+                            Explore AirShield NCR
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="related-module-grid">
+
+                    <a
+                        href="index.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Command Center
+                            </strong>
+
+                            <span>
+                                Return to the main overview.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="aqi-forecast.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                AQI Forecast
+                            </strong>
+
+                            <span>
+                                Explore the 72-hour prediction.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="scenario-simulator.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Scenario Simulator
+                            </strong>
+
+                            <span>
+                                Test pollution-control interventions.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="alerts.html"
+                        class="related-module"
+                    >
+
+                        <div class="related-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Alerts &amp; GRAP
+                            </strong>
+
+                            <span>
+                                Review forecast-driven risk alerts.
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 FOOTER
+            ====================================================== -->
+            <footer class="footer">
+
+                <div>
+                    © 2026 AirShield NCR
+                </div>
+
+                <div>
+                    Documentation • User Guide • Technical Reference
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Shared JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
