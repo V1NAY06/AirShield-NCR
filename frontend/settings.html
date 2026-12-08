@@ -145,7 +145,7 @@
                     MODEL &amp; VALIDATION
                 </div>
 
-                <a href="validation.html" class="nav-link">
+                <a href="valid.html" class="nav-link">
                     <i class="fa-solid fa-check-double"></i>
                     <span>Validation</span>
                 </a>
@@ -254,7 +254,7 @@
 
                 <div class="topbar-metric">
                     <i class="fa-solid fa-clock"></i>
-                    <span>Saved: 10:11 IST</span>
+                    <span>Loading...</span>
                 </div>
 
                 <button
@@ -1859,10 +1859,7 @@
                                 API Access Enabled
                             </strong>
 
-                            <span>
-                                Internal services are authorized to access
-                                configured forecast endpoints.
-                            </span>
+                            <span id="settingsBackendStatus">Checking backend environment configuration...</span>
 
                         </div>
 
@@ -1894,13 +1891,7 @@
                     </div>
 
 
-                    <button
-                        class="button button-secondary full-width"
-                        type="button"
-                    >
-                        <i class="fa-solid fa-key"></i>
-                        Manage API Keys
-                    </button>
+                    <button id="clearBackendCacheBtn" class="button button-secondary full-width" type="button"><i class="fa-solid fa-rotate"></i> Clear Backend Cache</button>
 
                 </div>
 
@@ -2040,7 +2031,7 @@
 
 
                     <a
-                        href="validation.html"
+                        href="valid.html"
                         class="related-module"
                     >
 

@@ -1,68 +1,42 @@
-from fastapi import APIRouter
+from __future__ import annotations
+
+from fastapi import APIRouter, HTTPException, Query
+
 from app.schemas import AQIInput
-import pickle
-from pathlib import Path
+from app.services.forecast_service import ForecastServiceError, get_72h_forecast
+from app.services.naqi import compute_cpcb_naqi
 
 router = APIRouter(prefix="/forecast", tags=["Forecast"])
 
-# Load model
-MODEL_PATH = Path(__file__).resolve().parents[2] / "ml" / "model.pkl"
 
-with open(MODEL_PATH, "rb") as file:
-    model = pickle.load(file)
-
-
-def predict_aqi(pm25, pm10, temperature, humidity):
-    """
-    Simple nearest-data-point prediction.
-    """
-    input_data = [pm25, pm10, temperature, humidity]
-
-    best_aqi = None
-    best_distance = float("inf")
-
-    for features, aqi in model["data"]:
-        distance = sum(
-            (input_data[i] - features[i]) ** 2
-            for i in range(4)
-        )
-
-        if distance < best_distance:
-            best_distance = distance
-            best_aqi = aqi
-
-    return best_aqi
-
-
-def get_status(aqi):
-    if aqi <= 50:
-        return "Good"
-    elif aqi <= 100:
-        return "Satisfactory"
-    elif aqi <= 200:
-        return "Unhealthy"
-    elif aqi <= 300:
-        return "Very Unhealthy"
-    else:
-        return "Hazardous"
+@router.get("/")
+def get_forecast(
+    city: str = Query(default="delhi", description="NCR city: delhi, noida, gurugram, ghaziabad, faridabad"),
+    refresh: bool = Query(default=False),
+):
+    try:
+        return get_72h_forecast(city, force_refresh=refresh)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ForecastServiceError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
 @router.post("/predict")
 def predict_forecast(data: AQIInput):
-
-    predicted_aqi = predict_aqi(
-        data.pm25,
-        data.pm10,
-        data.temperature,
-        data.humidity
-    )
-
+    """
+    Deterministic CPCB NAQI sub-index computation from supplied pollutant concentrations.
+    (Replaces the previous toy 8-row nearest-neighbor stub.)
+    """
+    naqi = compute_cpcb_naqi(pm25=data.pm25, pm10=data.pm10)
     return {
-        "city": "Delhi NCR",
+        "method": "Official CPCB NAQI breakpoint formula",
         "pm25": data.pm25,
         "pm10": data.pm10,
         "temperature": data.temperature,
         "humidity": data.humidity,
-        "predicted_aqi": predicted_aqi,
-        "status": get_status(predicted_aqi)
+        "computed_aqi": naqi["aqi"],
+        "status": naqi["category"],
+        "prominent_pollutant": naqi["prominent_pollutant"],
+        "sub_indices": naqi["sub_indices"],
     }
