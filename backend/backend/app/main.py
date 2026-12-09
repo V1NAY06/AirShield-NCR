@@ -18,20 +18,24 @@ app.add_middleware(
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
+        "https://airshield-ncr06.vercel.app",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
-app.include_router(aqi_router)
-app.include_router(weather_router)
-app.include_router(forecast_router)
-app.include_router(fire_router)
-app.include_router(system_router)
+for _router in (aqi_router, weather_router, forecast_router, fire_router, system_router):
+    # Direct paths for local backend (http://127.0.0.1:8000/aqi/...)
+    app.include_router(_router)
+    # /api-prefixed paths for Vercel rewrites (https://<domain>/api/aqi/...)
+    app.include_router(_router, prefix="/api", include_in_schema=False)
 
 
 @app.get("/")
+@app.get("/api")
+@app.get("/api/")
 def home():
     return {
         "message": "AirShield NCR Backend Running",
@@ -41,5 +45,6 @@ def home():
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health():
     return {"status": "healthy"}

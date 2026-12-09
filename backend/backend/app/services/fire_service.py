@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+import csv
 from datetime import datetime, timezone
 from io import StringIO
 from typing import Any
 
-import pandas as pd
 import requests
 
 from app.core.cache import cached_call
@@ -33,7 +33,7 @@ def _fetch_nasa_eonet_wildfires() -> dict[str, Any]:
         events = payload.get("events") or []
         parsed = []
         for ev in events:
-            geom = (ev.get("geometry") or [])
+            geom = ev.get("geometry") or []
             latest_geom = geom[-1] if geom else {}
             parsed.append(
                 {
@@ -91,8 +91,27 @@ def _fetch_nasa_firms(days: int = 1) -> dict[str, Any]:
                 "hotspots": [],
                 "reason": "NASA FIRMS rejected FIRMS_MAP_KEY or returned empty payload.",
             }
-        df = pd.read_csv(StringIO(text))
-        if df.empty:
+
+        reader = csv.DictReader(StringIO(text))
+        cols = ("latitude", "longitude", "acq_date", "acq_time", "satellite", "confidence", "frp", "daynight")
+        total_count = 0
+        total_frp = 0.0
+        has_frp = False
+        records: list[dict[str, Any]] = []
+
+        for row in reader:
+            total_count += 1
+            frp_raw = row.get("frp")
+            if frp_raw not in (None, ""):
+                try:
+                    total_frp += float(frp_raw)
+                    has_frp = True
+                except ValueError:
+                    pass
+            if len(records) < 100:
+                records.append({c: row.get(c) for c in cols if c in row})
+
+        if total_count == 0:
             return {
                 "available": True,
                 "configured": True,
@@ -102,19 +121,13 @@ def _fetch_nasa_firms(days: int = 1) -> dict[str, Any]:
                 "hotspots": [],
                 "reason": None,
             }
-        total_frp = float(pd.to_numeric(df["frp"], errors="coerce").dropna().sum()) if "frp" in df.columns else None
-        cols = [
-            c
-            for c in ("latitude", "longitude", "acq_date", "acq_time", "satellite", "confidence", "frp", "daynight")
-            if c in df.columns
-        ]
-        records = df[cols].head(100).where(pd.notnull(df[cols].head(100)), None).to_dict(orient="records")
+
         return {
             "available": True,
             "configured": True,
             "source": f"NASA FIRMS ({source})",
-            "hotspot_count": int(df.shape[0]),
-            "total_frp_mw": round(total_frp, 2) if total_frp is not None else None,
+            "hotspot_count": total_count,
+            "total_frp_mw": round(total_frp, 2) if has_frp else None,
             "hotspots": records,
             "reason": None,
         }
@@ -141,7 +154,6 @@ def _build_fire_report(days: int) -> dict[str, Any]:
         "observed_at": datetime.now(timezone.utc).isoformat(),
         "firms": firms,
         "eonet": eonet,
-        # Do NOT report a fake "No fire detected" when FIRMS isn't configured!
         "summary": {
             "firms_hotspots": firms.get("hotspot_count"),
             "firms_status": "available" if firms.get("available") else "unavailable",
