@@ -1,5 +1,9 @@
+import os
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.routes.aqi import router as aqi_router
 from app.routes.fire import router as fire_router
@@ -11,13 +15,15 @@ app = FastAPI(
     title="AirShield NCR API",
     description="Delhi NCR Real-Time Air Quality, Meteorology, Forecast & Fire Intelligence API",
     version="2.0.0",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
+        "https://airshield-ncr.vercel.app",
         "https://airshield-ncr06.vercel.app",
     ],
     allow_origin_regex=r"https://.*\.vercel\.app",
@@ -27,16 +33,12 @@ app.add_middleware(
 )
 
 for _router in (aqi_router, weather_router, forecast_router, fire_router, system_router):
-    # Direct paths for local backend (http://127.0.0.1:8000/aqi/...)
-    app.include_router(_router)
-    # /api-prefixed paths for Vercel rewrites (https://<domain>/api/aqi/...)
-    app.include_router(_router, prefix="/api", include_in_schema=False)
+    app.include_router(_router, prefix="/api")
 
 
-@app.get("/")
 @app.get("/api")
 @app.get("/api/")
-def home():
+def api_root():
     return {
         "message": "AirShield NCR Backend Running",
         "version": "2.0.0",
@@ -44,7 +46,12 @@ def home():
     }
 
 
-@app.get("/health")
 @app.get("/api/health")
 def health():
     return {"status": "healthy"}
+
+
+# Local single-origin convenience: when running outside Vercel, serve frontend/ at /
+_FRONTEND_DIR = Path(__file__).resolve().parents[3] / "frontend"
+if not os.getenv("VERCEL") and _FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(_FRONTEND_DIR), html=True), name="frontend")
